@@ -1,6 +1,18 @@
 # Upper: dirección de arte para propuestas nuevas
 
-Este documento complementa `marca.md`. Úsalo cuando te pidan **propuestas nuevas** (no una pieza de plantilla), cuando adaptes una referencia o cuando armes piezas de campaña. Las reglas de abajo salen de correcciones reales del equipo de marca: no las cambies sin que lo pidan.
+Este documento complementa `marca.md`.
+
+## Cuándo aplica
+
+**Solo cuando el usuario pida de forma explícita propuestas nuevas, distintas a la gráfica actual** ("nuevas propuestas", "una idea distinta", "algo nuevo para la campaña" o similar).
+
+En cualquier otro pedido (pieza de plantilla, adaptación de una referencia, pieza de campaña con la gráfica vigente o ajuste de algo ya entregado) **no apliques este documento**: ejecuta con los recursos fijos actuales (plantillas, visuales, ilustraciones y combinaciones del catálogo), siguiendo `INSTRUCCIONES.md` y `marca.md`. En ese caso no compartas el requerimiento de la sección 1 ni entregues 3 direcciones.
+
+Si no queda claro si el pedido es una propuesta nueva o una pieza con la gráfica actual, trátalo como pieza con la gráfica actual.
+
+**Excepción: la regla "Productos que no se ofrecen" (sección 3) aplica siempre, en toda pieza y todo copy.** No uses "pistola" ni "arma" aunque sea un juguete; usa "lanzador".
+
+Las reglas de abajo salen de correcciones reales del equipo de marca: no las cambies sin que lo pidan.
 
 ## 1. Requerimiento para nuevas propuestas
 
@@ -55,7 +67,7 @@ Sigue `docs/referencias/banners/`: texto a la izquierda centrado en vertical, CT
 ### CTA
 Tres estilos permitidos (`cta_estilo`): resaltado recto (por defecto), botón verde redondeado o subrayado. Nunca flechas ni elementos que no están en el copy.
 
-### Productos que no se ofrecen
+### Productos que no se ofrecen (aplica siempre, en toda pieza)
 No uses palabras como "pistola" o "arma" aunque sea un juguete: Upper no trae armas (incluidas paintball y airsoft). Usa "lanzador", que es como la marca del juguete lo llama.
 
 ## 4. Revisión visual antes de entregar

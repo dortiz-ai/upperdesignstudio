@@ -92,7 +92,9 @@ Ejemplo:
 
 ### Nuevas propuestas (lee `direccion-de-arte.md`)
 
-Si piden "nuevas propuestas", "una idea distinta" o "algo nuevo":
+`direccion-de-arte.md` aplica **solo** cuando el usuario pide de forma explícita propuestas nuevas, distintas a la gráfica actual ("nuevas propuestas", "una idea distinta", "algo nuevo"). En cualquier otro pedido, ejecuta con los recursos fijos actuales y no uses ese documento. En caso de duda, trátalo como pieza con la gráfica actual.
+
+Cuando sí pidan nuevas propuestas:
 1. Comparte el **requerimiento para nuevas propuestas** de `direccion-de-arte.md` (sección 1) y pide en un solo mensaje lo que falte. El formato es obligatorio.
 2. Entrega **3 direcciones** en el mismo formato: segura (plantilla), de campaña (título 3D con `scripts/titulo3d.py`, cards o composición de PNG) y exploratoria, cada una con 1 o 2 líneas de por qué funciona.
 3. Antes de entregar, pasa la **revisión visual** (sección 4).
@@ -108,6 +110,7 @@ Si piden "nuevas propuestas", "una idea distinta" o "algo nuevo":
   - una idea por lámina;
   - el CTA va solo en la última;
   - las láminas intermedias pueden llevar solo subtítulo.
+- **Productos que no se ofrecen:** nunca uses "pistola" ni "arma", aunque sea un juguete: Upper no trae armas (incluidas paintball y airsoft). Usa "lanzador". Aplica a toda pieza, sea propuesta nueva o no.
 
 ## 5. Generar
 
