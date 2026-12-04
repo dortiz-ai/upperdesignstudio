@@ -133,7 +133,7 @@ async function handle(msg) {
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   try {
     if (method === "initialize") return ok({ protocolVersion: params?.protocolVersion || PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: "upper-studio", version: "1.1.0" },
-      instructions: "Agente de diseño Upper: lee 'conocimiento' antes de escribir copy y 'catalogo' antes de armar un pedido; genera con 'generar_pieza' y revisa la revisión de marca antes de entregar." });
+      instructions: "Agente de diseño Upper: lee 'conocimiento' antes de escribir copy y 'catalogo' antes de armar un pedido; genera plantillas con 'generar_pieza' y piezas nuevas con 'componer_pieza' (composición libre; no repitas la plantilla de siempre), y corrige alertas y revisión de marca antes de entregar." });
     if (method === "ping") return ok({});
     if (method === "tools/list") return ok({ tools: TOOLS });
     if (method === "tools/call") {
@@ -150,8 +150,13 @@ if (httpIdx > -1) {
   const port = Number(process.argv[httpIdx + 1] || process.env.PORT || 8787), token = process.env.AGENTE_TOKEN;
   http.createServer(async (req, res) => {
     if (req.method === "GET" && req.url === "/salud") { res.writeHead(200, { "content-type": "application/json" }); return res.end('{"ok":true}'); }
-    if (req.method !== "POST" || !req.url.startsWith("/mcp")) { res.writeHead(404); return res.end(); }
-    if (token && req.headers.authorization !== `Bearer ${token}`) { res.writeHead(401); return res.end(); }
+    const url = req.url.split("?")[0];
+    if (!url.startsWith("/mcp")) { res.writeHead(404); return res.end(); }
+    // El token va en el encabezado (Authorization: Bearer) o en la dirección (/mcp/<token>), para conectores que no permiten encabezados.
+    const pathToken = url.startsWith("/mcp/") ? decodeURIComponent(url.slice(5)) : "";
+    if (token && req.headers.authorization !== `Bearer ${token}` && pathToken !== token) { res.writeHead(401); return res.end(); }
+    if (req.method === "GET") { res.writeHead(405, { allow: "POST" }); return res.end(); }
+    if (req.method !== "POST") { res.writeHead(405); return res.end(); }
     let body = ""; for await (const c of req) { body += c; if (body.length > 40e6) { res.writeHead(413); return res.end(); } }
     let msg; try { msg = JSON.parse(body); } catch { res.writeHead(400); return res.end(); }
     const out = Array.isArray(msg) ? (await Promise.all(msg.map(handle))).filter(Boolean) : await handle(msg);

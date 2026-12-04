@@ -120,7 +120,7 @@ No hay paso de Requerimiento: el equipo lo eliminó porque no incidía en la eje
   - `PROMPT_SISTEMA.md`: instrucciones autosuficientes del agente.
   - `conocimiento/`: `ecuador.md`, `colombia.md`, `catalogo.json` y un pedido de ejemplo, generados con `node scripts/exportar-agente.mjs`. Hay que regenerarlos al cambiar el conocimiento o las reglas.
   - `mcp-server.mjs`: servidor MCP con las herramientas `catalogo`, `conocimiento`, `generar_pieza`, `componer_pieza` y `titulo_3d` (estas dos llaman a Python con Pillow; `PYTHON` cambia el intérprete), por stdio o con `--http PUERTO`. En HTTP, el token va en `AGENTE_TOKEN`. Un agente sin terminal usa estas herramientas; sin ellas, entrega concepto y JSON, nunca una plantilla por descarte.
-  - `Dockerfile`: para publicar el servidor MCP en modo HTTP (incluye Python con Pillow y las tipografías).
+  - `Dockerfile`: para publicar el servidor MCP en modo HTTP (incluye Python con Pillow y las tipografías). Guía de publicación y conexión a Claude en Slack: `agente/PUBLICAR.md`. El token también se acepta en la dirección (`/mcp/<token>`) para conectores sin encabezados.
 
 ## Pendientes conocidos
 - ¿Suavizar una regla del brandbook debe requerir aprobación de un rol de marca?
