@@ -60,6 +60,7 @@ Analiza la estructura de la referencia: jerarquía del texto, posición de los b
 | Banner horizontal de la app | plantilla `hero` de `inapp` (Banner 1059×465), ver "Banners in-app" |
 | Producto o caja recortada grande con arco o círculo verde | `visual: "recortes"` + `cinta` (muévela y agrándala con `disposicion` para el círculo) |
 | Composición de varios PNG | `recortes` con hasta 4 `productos` (`giro`) y `disposicion` `p0`…`p3` para superponerlos |
+| Aviso importante, feriado o cierre de bodega (etiqueta verde redondeada, tarjeta translúcida) | `social` / `aviso` (9:16): `titular` en la etiqueta y `subtitulo` con el mensaje (`*negrita*` en feriado, ciudad y fechas) |
 | Foto a sangre con texto encima | plantilla `foto` (4:5) o `fotostory` (9:16) |
 | Productos sueltos, girados o superpuestos | `visual: "recortes"` + `disposicion` (`p0`…`p3`) + silueta |
 | Cards de tienda con precio | `visual: "cards"` (o solo la foto si ya trae precios) |

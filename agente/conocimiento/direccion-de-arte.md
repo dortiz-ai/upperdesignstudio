@@ -67,6 +67,14 @@ Sigue `docs/referencias/banners/`: texto a la izquierda centrado en vertical, CT
 ### CTA
 Tres estilos permitidos (`cta_estilo`): resaltado recto (por defecto), botón verde redondeado o subrayado. Nunca flechas ni elementos que no están en el copy.
 
+### Avisos importantes y feriados (plantilla `social` / `aviso`, 9:16)
+Referencias en `docs/referencias/avisos/`. Es una plantilla fija: se usa siempre que el pedido sea un feriado, cierre de bodega, cambio de horario u otro aviso operativo, sea o no una propuesta nueva.
+- Fondo azul con el patrón completo, tarjeta translúcida redondeada, ícono verde en círculo arriba, etiqueta verde **redondeada** con el titular ("Aviso importante") y el mensaje centrado en Rethink Sans.
+- **Las etiquetas y la tarjeta redondeadas están aprobadas solo para este formato.**
+- En el mensaje, las palabras clave (el feriado, la ciudad y las fechas) van en negrita con `*palabra*`. Se permite la bandera como emoji.
+- Sin logo y sin CTA, salvo que el aviso lo necesite.
+- El mensaje admite hasta 40 palabras (el resto de piezas, 15).
+
 ### Productos que no se ofrecen (aplica siempre, en toda pieza)
 No uses palabras como "pistola" o "arma" aunque sea un juguete: Upper no trae armas (incluidas paintball y airsoft). Usa "lanzador", que es como la marca del juguete lo llama.
 

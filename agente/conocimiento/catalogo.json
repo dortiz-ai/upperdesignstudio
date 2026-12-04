@@ -110,6 +110,13 @@
           "tamano": "1080x1920",
           "composicion": "foto",
           "descripcion": "Foto a sangre para historias, con zonas seguras."
+        },
+        {
+          "id": "aviso",
+          "nombre": "Aviso importante 9:16",
+          "tamano": "1080x1920",
+          "composicion": "aviso",
+          "descripcion": "Feriados y avisos: ícono, etiqueta \"Aviso importante\" y el mensaje en una tarjeta translúcida sobre el patrón."
         }
       ]
     },
@@ -185,6 +192,17 @@
     "none": "Solo cinta Upper"
   },
   "elementos_por_composicion": {
+    "aviso": [
+      "patron",
+      "tarjeta",
+      "icono",
+      "titular",
+      "subtitulo",
+      "cta",
+      "x0",
+      "x1",
+      "x2"
+    ],
     "banner": [
       "logo",
       "patron",

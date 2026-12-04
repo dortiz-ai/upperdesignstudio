@@ -18,6 +18,11 @@ No hay paso de Requerimiento: el equipo lo eliminó porque no incidía en la eje
 - Las demás plantillas que usan `L.hero` (historias, A5, etc.) no cambian.
 - Conocimiento: secciones `ec_banners` y `co_banners`; los posts de referencia (`docs/referencias/social/post-*.webp`) se describen en `ec_disenos` y `co_disenos`. El agente (`agente/PROMPT_SISTEMA.md`, `INSTRUCCIONES.md`, `conocimiento/marca.md`) prioriza PNG recortados y composiciones sobre las ilustraciones cuando hay recursos.
 
+## Aviso importante (feriados y avisos; referencias en `docs/referencias/avisos/`)
+- Plantilla `aviso` (Redes sociales, 1080×1920, `L.aviso`, fuera del kit con `nokit`): patrón completo (`assets/avisos/patron-completo-9x16.png`, máscara alfa sacada de la plantilla del equipo), tarjeta translúcida redondeada, ícono (`assets/avisos/icono-aviso.png`), etiqueta verde redondeada con el titular y el mensaje centrado (`avisoText`: `*palabra*` en negrita, Rethink Sans). Sin logo por defecto (`EL_HIDE_DEF`).
+- **Etiqueta y tarjeta redondeadas: excepción aprobada por el equipo solo para este formato.** En el aviso el subtítulo admite 200 caracteres y 40 palabras, y el total 45 palabras.
+- No sirve para carrusel (al activar carrusel pasa a feed).
+
 ## Carrusel (solo Redes sociales)
 - En Formato, "Tipo: Post | Carrusel" y número de láminas (2 a 10, `CAR_MIN`/`CAR_MAX`). Todas comparten formato, plantilla (no historias) y combinación de color.
 - Estado en `S.car` (`on`, `n`, `idx`, `slides`). La lámina activa vive en `S.copy` y `S.extras` (visual, productos, foto), así render y reglas no cambian; `selectSlide`, `withSlide(i, fn)` y `slideTpl(i)` (con `__slide`, que entienden `reviewOf` y `pieceName`) manejan las demás.

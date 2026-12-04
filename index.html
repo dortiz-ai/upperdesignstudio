@@ -337,7 +337,8 @@ const FORMATS={
     {id:'campana',hidden:true,name:'Campaña 3:4',w:1080,h:1440,layout:'campana',desc:'Fondo azul con patrón difuminado, título 3D, recuadro de información y personas recortadas (Black Friday 2025).'},
     {id:'campanastory',hidden:true,name:'Campaña 9:16',w:1080,h:1920,layout:'campana',desc:'La misma campaña para historias.'},
     {id:'ofertasstory',hidden:true,name:'Ofertas 9:16',w:1080,h:1920,layout:'ofertas',desc:'Historia de ofertas: título de fecha, marca y 4 cards de producto (estilo 11.11).'},
-    {id:'fotostory',name:'Foto de fondo 9:16',w:1080,h:1920,layout:'foto',opt:{safeTop:.11,safeBot:.14},desc:'Foto a sangre para historias, con zonas seguras.'}]},
+    {id:'fotostory',name:'Foto de fondo 9:16',w:1080,h:1920,layout:'foto',opt:{safeTop:.11,safeBot:.14},desc:'Foto a sangre para historias, con zonas seguras.'},
+    {id:'aviso',nokit:true,name:'Aviso importante 9:16',w:1080,h:1920,layout:'aviso',desc:'Feriados y avisos: ícono, etiqueta "Aviso importante" y el mensaje en una tarjeta translúcida sobre el patrón.'}]},
   wa:{label:'Imagen WhatsApp',canal:'WhatsApp',templates:[
     {id:'wsq',name:'Post cuadrado',w:1080,h:1080,layout:'tab',desc:'Se entiende en miniatura dentro del chat.'},
     {id:'estado',name:'Estado 9:16',w:1080,h:1920,layout:'hero',opt:{safeTop:.11,safeBot:.14},desc:'Textos fuera de las zonas que tapa la app.'},
@@ -378,7 +379,7 @@ function withSlide(i,fn){if(!S.car.on||i===S.car.idx)return fn();const prev=S.ca
 function newSlide(){return{copy:emptyCopy(),visual:S.extras.visual,productos:[],producto:null,fondo:null,fondoY:.5};}
 function setCarousel(on){if(on===S.car.on)return;
   if(on){S.car.on=true;S.car.idx=0;S.car.slides=[{copy:S.copy,visual:S.extras.visual,productos:S.extras.productos,producto:S.extras.producto,fondo:S.extras.fondo,fondoY:S.extras.fondoY}];while(S.car.slides.length<S.car.n)S.car.slides.push(newSlide());
-    if(S.tpl==='story')S.tpl='feed';if(S.tpl==='fotostory')S.tpl='foto';}
+    if(S.tpl==='story'||S.tpl==='aviso')S.tpl='feed';if(S.tpl==='fotostory')S.tpl='foto';}
   else{selectSlide(0);S.car.on=false;S.car.slides=[];S.car.idx=0;}}
 function setSlides(n){n=Math.max(CAR_MIN,Math.min(CAR_MAX,n));S.car.n=n;if(!S.car.on)return;syncSlide();
   while(S.car.slides.length<n)S.car.slides.push(newSlide());if(S.car.slides.length>n){if(S.car.idx>=n)selectSlide(n-1);S.car.slides.length=n;}}
@@ -788,14 +789,14 @@ function drawExtras(ctx,W,H,sc,R){(S.extras.textos||[]).slice(0,XT_MAX).forEach(
   elEnd(ctx,R,id);});}
 /* ELEMENTOS LIBRES (Video y Foto de fondo): cada elemento se puede mover arrastrándolo en la vista previa, ocultar y llevar borde.
    Posiciones en fracciones del lienzo (sirven para 4:5 y 1:1). Bordes siempre rectos, en colores de la paleta. */
-const EL_NAMES={patron:'Fondo con patrón',destellos:'Destellos',info:'Recuadro de información',x0:'Texto adicional 1',x1:'Texto adicional 2',x2:'Texto adicional 3',p0:'Producto 1',p1:'Producto 2',p2:'Producto 3',p3:'Producto 4',logo:'Logo de Upper',titular:'Titular',eyebrow:'Antetítulo',subtitulo:'Subtítulo',destacado:'Destacado',codigo:'Código',fecha:'Fecha',legal:'Legal',tarjeta:'Tarjeta del visual',producto:'Card de producto',cta:'CTA',mensaje:'Mensaje (subtítulo)',textos:'Textos',visual:'Visual',cinta:'Cinta verde',oferta:'Destacado y CTA'};
+const EL_NAMES={icono:'Ícono',patron:'Fondo con patrón',destellos:'Destellos',info:'Recuadro de información',x0:'Texto adicional 1',x1:'Texto adicional 2',x2:'Texto adicional 3',p0:'Producto 1',p1:'Producto 2',p2:'Producto 3',p3:'Producto 4',logo:'Logo de Upper',titular:'Titular',eyebrow:'Antetítulo',subtitulo:'Subtítulo',destacado:'Destacado',codigo:'Código',fecha:'Fecha',legal:'Legal',tarjeta:'Tarjeta del visual',producto:'Card de producto',cta:'CTA',mensaje:'Mensaje (subtítulo)',textos:'Textos',visual:'Visual',cinta:'Cinta verde',oferta:'Destacado y CTA'};
 const EL_X=['x0','x1','x2'];
-const EL_SETS={banner:['logo','patron','fecha','eyebrow','titular','subtitulo','visual','tarjeta','cinta','destacado','cta','codigo','legal',...EL_X],ofertas:['logo','patron','destellos','eyebrow','titular','subtitulo','visual','destacado','cta',...EL_X],campana:['logo','patron','destellos','eyebrow','titular','info','visual','mensaje',...EL_X],video:['logo','titular','producto','cta','mensaje',...EL_X],foto:['logo','eyebrow','titular','destacado','fecha','subtitulo','cta','legal',...EL_X],
+const EL_SETS={aviso:['patron','tarjeta','icono','titular','subtitulo','cta',...EL_X],banner:['logo','patron','fecha','eyebrow','titular','subtitulo','visual','tarjeta','cinta','destacado','cta','codigo','legal',...EL_X],ofertas:['logo','patron','destellos','eyebrow','titular','subtitulo','visual','destacado','cta',...EL_X],campana:['logo','patron','destellos','eyebrow','titular','info','visual','mensaje',...EL_X],video:['logo','titular','producto','cta','mensaje',...EL_X],foto:['logo','eyebrow','titular','destacado','fecha','subtitulo','cta','legal',...EL_X],
   hero:['logo','fecha','eyebrow','titular','subtitulo','visual','tarjeta','cinta','destacado','cta','codigo','legal',...EL_X],tab:['logo','eyebrow','titular','subtitulo','visual','tarjeta','cinta','destacado','cta','fecha','codigo','legal',...EL_X],
   cupon:['tarjeta','logo','fecha','cinta','titular','destacado','codigo','subtitulo','visual','cta','legal',...EL_X]};
-const EL_LOGO_OPT=new Set(['video','foto','campana','ofertas','banner']);
+const EL_LOGO_OPT=new Set(['video','foto','campana','ofertas','banner','aviso']);
 /* Elementos ocultos por defecto (se muestran desde el panel Elementos) */
-const EL_HIDE_DEF={'banner.logo':true};
+const EL_HIDE_DEF={'banner.logo':true,'aviso.logo':true};
 const EL_DEF={'video.producto':{t:'fino',c:'green'}};
 const STROKES=[['none','Sin borde'],['fino','Fino'],['grueso','Grueso'],['doble','Doble'],['punteado','Punteado']];
 const STROKE_COL=[['green','Verde',C.green],['cream','Crema',C.cream],['navy','Azul',C.navy]];
@@ -845,7 +846,7 @@ function elStroke(ctx,id,x,y,w,h,def){const st=LAY().sty[elKey(id)]||def;if(!st|
   ctx.restore();}
 /* VIDEO: video madre a sangre + capa gráfica de marca (título, card de producto, mensaje y CTA). La capa es estática y se dibuja sobre cada cuadro. */
 const isVid=()=>curTpl().layout==='video';
-const kitTpls=()=>Object.values(FORMATS).flatMap(f=>f.templates).filter(t=>t.layout!=='video'&&!t.hidden);
+const kitTpls=()=>Object.values(FORMATS).flatMap(f=>f.templates).filter(t=>t.layout!=='video'&&!t.hidden&&!t.nokit);
 function coverMedia(ctx,m,W,H,fy=.5){const iw=m.videoWidth||m.width,ih=m.videoHeight||m.height;if(!iw||!ih)return;const k=Math.max(W/iw,H/ih);ctx.drawImage(m,(W-iw*k)/2,(H-ih*k)*fy,iw*k,ih*k);}
 /* Texto sobre bloque recto (sin bordes redondeados): mide en un lienzo aparte y dibuja el bloque detrás */
 const measureCtx=document.createElement('canvas').getContext('2d');
@@ -1036,6 +1037,36 @@ L.banner=(ctx,W,H,d,sc,R,o)=>{
 };
 /* Degradado de fondo: solo con el patrón ilustrado visible (decisión del equipo). Del color de fondo a un tono de la misma familia. */
 function bgGrad(ctx,W,H,dark){if(!S.extras.degradado||elHidden('patron'))return;const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,dark?C.navy:C.cream);g.addColorStop(.45,dark?C.navy:C.cream);g.addColorStop(1,dark?'#34496B':'#D4F3BC');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+/* AVISO IMPORTANTE (feriados y avisos; referencias en docs/referencias/avisos/): patrón completo, tarjeta translúcida
+   redondeada, ícono verde en círculo, etiqueta verde redondeada con el titular y el mensaje centrado (*palabra* = negrita).
+   Las etiquetas redondeadas son una excepción aprobada por el equipo solo para este formato. Sin logo. */
+const AVISO_IMG={};
+function loadAvisos(){return Promise.all([['patron','patron-completo-9x16'],['icono','icono-aviso']].map(([k,n])=>new Promise(res=>{const im=new Image();im.onload=()=>{AVISO_IMG[k]=im;res();};im.onerror=()=>res();im.src=`assets/avisos/${n}.png`;})));}
+function avisoText(ctx,R,str,b,max,color){const words=parseRich(str);if(!words.length)return;const F=(w,sz)=>ft(w.hi?800:400,sz);
+  let size=max,lines=null;
+  for(;size>=max*.45;size*=.96){lines=[];let cur=[],cw=0;ctx.font=ft(400,size);const sp=ctx.measureText(' ').width;let ok=true;
+    for(const w of words){ctx.font=F(w,size);const ww=ctx.measureText(w.w).width;if(ww>b.w){ok=false;break;}const add=cur.length?cw+sp+ww:ww;
+      if(cur.length&&(w.br||add>b.w)){lines.push({t:cur,w:cw});cur=[{...w,ww}];cw=ww;}else{cur.push({...w,ww});cw=add;}}
+    if(cur.length)lines.push({t:cur,w:cw});if(ok&&lines.length*size*1.22<=b.h)break;}
+  if(!lines)return;ctx.font=ft(400,size);const sp=ctx.measureText(' ').width,lh=size*1.22;let y=b.y+(b.h-lines.length*lh)/2+lh/2;
+  ctx.fillStyle=color;ctx.textBaseline='middle';ctx.textAlign='left';
+  for(const ln of lines){let x=b.x+(b.w-ln.w)/2;for(const w of ln.t){ctx.font=F(w,size);ctx.fillText(w.w,x,y);x+=w.ww+sp;}y+=lh;}
+  R.pairs.push({fg:color,bg:color===C.cream?C.navy:C.cream,large:size>=24,label:'Mensaje'});}
+L.aviso=(ctx,W,H,d,sc,R,o)=>{
+  const dark=sc.bg===C.navy,u=W/1080;R.logoOptional=true;
+  ctx.fillStyle=dark?C.navy:C.cream;ctx.fillRect(0,0,W,H);
+  bgGrad(ctx,W,H,dark);
+  elBegin(ctx,'patron');const pim=AVISO_IMG.patron;if(pim){ctx.save();ctx.globalAlpha=dark?.9:.5;coverMedia(ctx,tinted(pim,dark?'#4A5F80':'#8FAE8A'),W,H);ctx.restore();}elEnd(ctx,R,'patron');
+  const cx=.211*W,cy=.19*H,cw=.575*W,ch=.646*H;
+  elBegin(ctx,'tarjeta');rr(ctx,cx,cy,cw,ch,.042*W);ctx.save();ctx.globalAlpha=dark?.09:.06;ctx.fillStyle=dark?C.cream:C.navy;ctx.fill();ctx.restore();elEnd(ctx,R,'tarjeta');
+  elBegin(ctx,'icono');const ir=.0676*W,ix=.5*W,iy=.1865*H;const ic=AVISO_IMG.icono;
+  if(ic)ctx.drawImage(ic,ix-ir,iy-ir,ir*2,ir*2);else{ctx.beginPath();ctx.arc(ix,iy,ir,0,Math.PI*2);ctx.fillStyle=C.green;ctx.fill();}elEnd(ctx,R,'icono');
+  if(d.titular){elBegin(ctx,'titular');const lx=.1167*W,ly=.2563*H,lw=.765*W,lh=.086*H;rr(ctx,lx,ly,lw,lh,.02*W);ctx.fillStyle=C.green;ctx.fill();
+    const t=d.titular.replace(/[*^~|]/g,'');let fs=.075*W;ctx.font=ft(700,fs);while(fs>20&&ctx.measureText(t).width>lw*.86){fs*=.95;ctx.font=ft(700,fs);}
+    ctx.fillStyle=C.navy;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,lx+lw/2,ly+lh/2+fs*.04);R.pairs.push({fg:C.navy,bg:C.green,large:true,label:'Titular'});elEnd(ctx,R,'titular');}
+  if(d.subtitulo){elBegin(ctx,'subtitulo');avisoText(ctx,R,d.subtitulo,{x:.24*W,y:.37*H,w:.52*W,h:.44*H},.068*W,dark?C.cream:C.navy);elEnd(ctx,R,'subtitulo');}
+  if(d.cta){elBegin(ctx,'cta');ctaText(ctx,R,d.cta,W/2,.875*H,.06*W,C.navy,sc.bg,{align:'center',maxW:W*.7});elEnd(ctx,R,'cta');}
+};
 const curFormatFor=R=>FORMATS[R.fmt];
 const minLogo=R=>curFormatFor(R).print?64:40;
 
@@ -1316,15 +1347,15 @@ function evaluate(R,tpl){
     d_highlight:()=>{const runs=(d.titular||'').match(/\*[^*]+\*/g)||[];if(!runs.length)return ok('Sin resaltado.');const hw=runs.reduce((a,r)=>a+words(r).length,0);
       if(runs.length>1)return fail(`Hay ${runs.length} partes resaltadas; deja una.`);if(hw>words(d.titular).length*.6)return fail('Resaltaste casi todo el titular; si todo resalta, nada resalta.');return ok();},
     d_layout:()=>{const f=R.checks.filter(c=>!c.fit);return f.length?fail(f.map(c=>c.msg).join(' ')):ok();},
-    d_limits:()=>{const lim=f=>tpl.layout==='campana'&&(f==='destacado'||f==='cta')?24:LIMITS[f];const over=Object.keys(LIMITS).filter(f=>(d[f]||'').replace(/\|/g,' ').replace(/[*^~]/g,'').length>lim(f));return over.length?fail(over.map(f=>`${FIELD_LABEL[f]}: ${(d[f]||'').replace(/\|/g,' ').replace(/[*^~]/g,'').length}/${lim(f)}`).join(' · ')):ok();},
+    d_limits:()=>{const lim=f=>tpl.layout==='campana'&&(f==='destacado'||f==='cta')?24:tpl.layout==='aviso'&&f==='subtitulo'?200:LIMITS[f];const over=Object.keys(LIMITS).filter(f=>(d[f]||'').replace(/\|/g,' ').replace(/[*^~]/g,'').length>lim(f));return over.length?fail(over.map(f=>`${FIELD_LABEL[f]}: ${(d[f]||'').replace(/\|/g,' ').replace(/[*^~]/g,'').length}/${lim(f)}`).join(' · ')):ok();},
     d_tuteo:()=>{const t=PIECE_FIELDS.map(f=>d[f]).join(' ')+' '+S.waMsg;return/\bustedes?\b/i.test(t)?fail('El texto usa "usted". Tutea.'):ok();},
     d_msg:()=>{const m=S.waMsg.trim();if(!m)return{state:'na',detail:'Sin mensaje acompañante.'};const issues=[];if(!/\p{Extended_Pictographic}/u.test(m))issues.push('al menos un emoji');if(!/(mira|descubre|encuentra) aquí/i.test(m))issues.push('el CTA "Mira aquí", "Descubre aquí" o "Encuentra aquí"');return issues.length?fail('Al mensaje le falta '+issues.join(' y ')+'.'):ok();},
     n_title7:()=>{const n=words(d.titular).length;return n>7?fail(`El titular tiene ${n} palabras (máximo 7).`):ok(`${n} palabras.`);},
-    n_sub15:()=>{const n=words(d.subtitulo).length;return n>15?fail(`El subtítulo tiene ${n} palabras (máximo 15).`):ok(`${n} palabras.`);},
+    n_sub15:()=>{const n=words(d.subtitulo).length,mx=tpl.layout==='aviso'?40:15;return n>mx?fail(`El subtítulo tiene ${n} palabras (máximo ${mx}).`):ok(`${n} palabras.`);},
     n_cta1:()=>{const n=(R.ctas||0)+(R.qr?1:0);const multi=/\s+(y|o)\s+|\/|\|/i.test(d.cta||'');
       if(n>1)return fail(`La pieza muestra ${n} llamados a la acción${R.qr?' (CTA y QR "Escanea aquí")':''}. Deja uno.`);if(multi)return fail('El CTA pide dos acciones a la vez. Deja una.');return ok();},
     n_overinfo:()=>{const n=['eyebrow','titular','subtitulo','destacado','nota','cta'].reduce((a,f)=>a+words(d[f]).length,0);const els=[d.eyebrow,d.destacado,d.codigo,d.fecha,d.cta,S.extras.qr,S.extras.aliados.length].filter(Boolean).length;
-      if(n>30)return fail(`La pieza tiene ${n} palabras sin contar fecha, código ni legal (máximo 30). Quita lo que no ayuda a decidir.`);if(els>=7)return fail('La pieza combina demasiados elementos a la vez (antetítulo, destacado, código, fecha, CTA, QR y aliados).');return ok(`${n} palabras.`);},
+      if(n>(tpl.layout==='aviso'?45:30))return fail(`La pieza tiene ${n} palabras sin contar fecha, código ni legal (máximo 30). Quita lo que no ayuda a decidir.`);if(els>=7)return fail('La pieza combina demasiados elementos a la vez (antetítulo, destacado, código, fecha, CTA, QR y aliados).');return ok(`${n} palabras.`);},
     n_stroke:()=>(R.blocks||0)>0?fail(`La pieza tiene ${R.blocks} bloque(s) redondeado(s) con texto. Pasa el texto a tipografía, sin contenedor.`):ok(),
     n_emoji:()=>{const n=(PIECE_FIELDS.map(f=>d[f]||'').join(' ').match(/\p{Extended_Pictographic}/gu)||[]).length;return n>2?fail(`La pieza tiene ${n} emojis. Deja uno o dos que sumen al mensaje.`):ok(n?`${n} emoji${n>1?'s':''}.`:'');},
     n_jargon:()=>{const m=copyText().match(/\b(gu[ií]as? a[ée]reas?|consolidad[oa]s?|tracking|manifiestos?|AWB|desaduaniz\w*)\b/i);return m?fail(`Aparece "${m[0]}": es jerga logística. Dilo como lo diría el cliente.`):ok();},
@@ -2431,7 +2462,7 @@ $('#kitBtn').onclick=()=>{const k=$('#kit');k.hidden=!k.hidden;$('#kitBtn').setA
 
 (async()=>{
   document.getElementById('logoPath').setAttribute('d',LOGO_D);
-  loadDraft();await Promise.all([bootFonts(),loadIllus(),loadCampana()]);
+  loadDraft();await Promise.all([bootFonts(),loadIllus(),loadCampana(),loadAvisos()]);
   try{if(!localStorage.getItem('upper_cyberday_v2')){localStorage.setItem('upper_cyberday_v2','1');await loadCyberDay();}if(!localStorage.getItem('upper_ofertas_v1')){localStorage.setItem('upper_ofertas_v1','1');await loadOfertas();}}catch{}
   if(curTpl().layout==='campana'&&!S.extras.productos.some(p=>p.img))await loadCampPeople();
   if(curTpl().hidden)S.step=4;drawKit();drawSteps();drawMain();drawLive();window.__studioReady=true;

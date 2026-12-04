@@ -69,6 +69,7 @@ Ejemplo:
 | Producto o caja recortada grande, con arco o círculo verde detrás | `visual: "recortes"` en `hero`: el PNG sale por el borde y la `cinta` es el arco; para el círculo grande detrás del texto, mueve y agranda la `cinta` con `disposicion` |
 | Composición de varios PNG (producto + manos, varias cajas, persona + producto) | `visual: "recortes"` con hasta 4 `productos`, cada uno con `giro`, y `disposicion` `p0`…`p3` (`x`, `y`, `tamano`) para superponerlos |
 | Ilustración en tarjeta redondeada | Ilustración oficial en `hero`: la tarjeta con borde verde sale sola |
+| Aviso importante, feriado o cierre de bodega (etiqueta verde redondeada, tarjeta translúcida) | `social` / `aviso` (9:16): `titular` en la etiqueta y `subtitulo` con el mensaje (`*negrita*` en feriado, ciudad y fechas) |
 | Foto a sangre con texto encima | `social` / `foto` (4:5) o `fotostory` (9:16) |
 | Productos sueltos, girados o superpuestos | `visual: "recortes"` + `disposicion` (`p0`…`p3`) + silueta |
 | Cards de tienda con precio | `visual: "cards"` (o solo la foto si ya trae precios) |
