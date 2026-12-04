@@ -1,0 +1,52 @@
+{
+  "formato": "cuadrado",
+  "fondo": "verde",
+  "patron": "no",
+  "capas": [
+    {
+      "tipo": "forma",
+      "forma": "franja",
+      "color": "azul",
+      "x": 0.5,
+      "y": 0.93,
+      "alto": 0.16,
+      "giro": -6
+    },
+    {
+      "tipo": "texto",
+      "nombre": "titular",
+      "texto": "Compra en USA|como si|*estuvieras allá*",
+      "fuente": "noland",
+      "tamano": 0.115,
+      "color": "azul",
+      "resaltado": "bloque",
+      "x": 0.5,
+      "y": 0.44,
+      "ancho": 0.84
+    },
+    {
+      "tipo": "ilustracion",
+      "nombre": "celular-bolsa",
+      "version": "claro",
+      "x": 0.84,
+      "y": 0.12,
+      "ancho": 0.22,
+      "giro": 8
+    },
+    {
+      "tipo": "cta",
+      "texto": "Abre tu casillero",
+      "estilo": "subrayado",
+      "x": 0.5,
+      "y": 0.79,
+      "tamano": 0.05
+    },
+    {
+      "tipo": "logo",
+      "x": 0.14,
+      "y": 0.07,
+      "alto": 0.035,
+      "color": "azul"
+    }
+  ]
+}

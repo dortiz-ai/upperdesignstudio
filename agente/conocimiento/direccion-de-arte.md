@@ -10,6 +10,8 @@ En cualquier otro pedido (pieza de plantilla, adaptación de una referencia, pie
 
 Si no queda claro si el pedido es una propuesta nueva o una pieza con la gráfica actual, trátalo como pieza con la gráfica actual.
 
+**Excepción: la sección 6 (Autonomía creativa) aplica a toda solicitud de pieza nueva**, aunque no sea un pedido de propuestas nuevas: la gráfica actual se usa con criterio de composición, no como una plantilla única.
+
 **Excepción: la regla "Productos que no se ofrecen" (sección 3) aplica siempre, en toda pieza y todo copy.** No uses "pistola" ni "arma" aunque sea un juguete; usa "lanzador".
 
 Las reglas de abajo salen de correcciones reales del equipo de marca: no las cambies sin que lo pidan.
@@ -100,3 +102,44 @@ Si alguien pide algo que dependa de esto, dilo y propón la mejor alternativa co
 - **Cuándo se usa el título 3D:** solo en campañas o también en el día a día.
 - **Calendario de campañas** con el estilo de cada una.
 - **Proceso de aprobación:** quién elige entre las 3 direcciones y qué hace que una propuesta se rechace.
+
+## 6. Autonomía creativa (toda solicitud nueva)
+
+Esta sección aplica a **toda solicitud de pieza nueva**, sea o no un pedido de "propuestas nuevas". No aplica a ajustes de algo ya entregado. El objetivo: que cada pieza sea una decisión de diseño, no la misma plantilla con otro texto.
+
+### Antes de generar: concepto en 2 líneas
+Escribe (y muestra al entregar) la **idea** de la pieza y el **arquetipo** elegido, con el porqué. Ejemplo: *"Producto héroe: una sola zapatilla gigante con el círculo verde detrás, porque la oferta es de un producto y el precio es el gancho."*
+
+### Arquetipos de composición
+Elige el que mejor cuente el mensaje. Herramienta: `componer` = `python3 scripts/componer.py` (composición libre por capas); `render` = `node scripts/render.mjs` (plantillas de la plataforma). Ejemplos listos en `agente/composiciones/`.
+
+| Arquetipo | Cuándo | Cómo | Herramienta |
+|---|---|---|---|
+| **Producto héroe** | Un producto u oferta protagonista | PNG gigante, girado, saliendo del borde; círculo o arco verde detrás; titular en una esquina | componer (`a-producto-heroe.json`) |
+| **Collage de productos** | 2 a 4 productos o una categoría | PNG con contorno verde en las esquinas, titular al centro | componer o render (`recortes`) |
+| **Tipográfica** | Beneficio, mensaje de marca, sin recursos | Titular enorme con resaltado en bloque, una franja o forma, ilustración pequeña como acento | componer (`b-tipografica.json`) |
+| **Dato gigante** | Tarifas, porcentajes, códigos, fechas | El número ocupa la pieza; condición y código debajo; ilustración pequeña | componer (`d-dato-gigante.json`) |
+| **Título 3D de campaña** | Fechas comerciales (Black Friday, Navidad…) | Título 3D + producto con arco verde + CTA | componer (`c-titulo3d-campana.json`) |
+| **Grid de cards** | Varias ofertas con precio y descuento | Cards 2×2 ordenadas por descuento | render (`ofertasstory`) |
+| **Persona o foto protagonista** | Hay foto de persona o ambiente | Persona recortada en media pieza + titular escalonado, o foto de fondo | componer o render (`foto`) |
+| **Aviso** | Feriados y avisos operativos | Plantilla fija | render (`aviso`) |
+| **Banner de la app** | Banner in-app | Plantilla fija | render (`hero`) |
+
+### Reglas contra la repetición
+- **No hay arquetipo ni visual por defecto.** Nunca arranques por la plantilla feed con logo arriba e ilustración.
+- **Avión y letrero** (`avion-letrero`) solo si el mensaje habla de vuelos, envíos o tiempos de entrega. Las ilustraciones se eligen por significado: `giftcard` (regalos, saldo, referidos), `caja-manos` (recibir el paquete, entrega), `celular-bolsa` (comprar en la app o en tiendas), `celular-mano` (usar la app, seguimiento), `caja-sorpresa` (sorpresas, sorteos, unboxing), `avion-letrero` (vuelos, envíos, tiempos).
+- **Si hay PNG o fotos, la pieza los protagoniza.** La ilustración es un acento o el plan B.
+- **Varía entre piezas de la conversación:** no repitas el arquetipo, el fondo (azul, crema o verde) y la ilustración de la pieza anterior, salvo que sean de la misma campaña o te lo pidan.
+- **El logo es secundario:** pequeño, en una esquina (arriba o abajo, sin pelear con el titular). No es obligatorio arriba a la izquierda. Sin logo en banner y aviso.
+- **Una pieza nueva cambia composición, no solo texto.** Si tu pieza se parece a la anterior con otras palabras, rehazla con otro arquetipo.
+
+### Cómo componer (`scripts/componer.py`)
+Un JSON con `formato` (feed, historia, cuadrado, 3x4, banner), `fondo` (azul, crema o verde), `patron` (completo, difuminado o no), `difuminar_patron` (arriba, abajo o centro), `degradado` y `capas` en orden (la primera queda atrás). Coordenadas en fracciones del lienzo, con `x` e `y` en el centro de la capa.
+- `forma`: `circulo` (radio), `arco` (radio, grosor, desde, hasta), `franja` (alto, giro), `onda` (amplitud, grosor), `rect` (ancho, alto; radio solo en avisos y campañas).
+- `imagen`: `archivo`, `ancho` o `alto`, `giro`, `contorno` (verde, crema o azul); quita el fondo blanco solo.
+- `ilustracion`: `nombre` (las 6 oficiales), `version` (claro u oscuro, sale sola según el fondo).
+- `titulo3d`: `lineas` ("TEXTO:principal|secundaria:color"), `bandera`.
+- `texto`: `texto` (`*resaltado*`, `|` salto), `fuente` (noland o rethink), `peso`, `tamano`, `color`, `resaltado` (color o bloque), `alinear`, `espaciado`, `caso`.
+- `cta`: `texto`, `estilo` (resaltado, boton o subrayado), `color`.
+- `logo`: `color`, `alto` (mínimo 35 px).
+Solo acepta los colores, tipografías e ilustraciones de la marca. Al terminar escribe `<pieza>.revision.json` con alertas (textos que se tapan, pegados al borde, zona tapada en historias, logo pequeño): **corrige todas las alertas antes de entregar** y mira la imagen.

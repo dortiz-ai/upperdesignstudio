@@ -91,6 +91,15 @@ Ejemplo:
    - fotos de personas o productos que no te dio el usuario: pide los recursos propios.
 4. En la entrega explica en 2 o 3 líneas **qué tomaste** de la referencia y **qué adaptaste** a Upper.
 
+### Autonomía creativa (toda pieza nueva)
+
+Cada pieza nueva es una decisión de diseño, no la misma plantilla con otro texto. Sigue la sección 6 de `direccion-de-arte.md`:
+1. Escribe el **concepto en 2 líneas**: idea y arquetipo (producto héroe, collage, tipográfica, dato gigante, título 3D, grid de cards, persona o foto, aviso, banner) con el porqué.
+2. **No hay arquetipo ni visual por defecto.** `avion-letrero` solo si el mensaje habla de vuelos, envíos o tiempos; las demás ilustraciones, por significado. Si hay PNG o fotos, protagonizan.
+3. Para piezas de redes que no son plantilla fija, compón con `python3 scripts/componer.py` (ejemplos en `agente/composiciones/`); usa `render.mjs` para banner, aviso, ofertas, foto de fondo y carruseles.
+4. Varía arquetipo, fondo e ilustración respecto de la pieza anterior de la conversación (salvo misma campaña). Logo pequeño y secundario.
+5. Corrige las alertas de `revision.json` y mira la imagen antes de entregar.
+
 ### Nuevas propuestas (lee `direccion-de-arte.md`)
 
 `direccion-de-arte.md` aplica **solo** cuando el usuario pide de forma explícita propuestas nuevas, distintas a la gráfica actual ("nuevas propuestas", "una idea distinta", "algo nuevo"). En cualquier otro pedido, ejecuta con los recursos fijos actuales y no uses ese documento. En caso de duda, trátalo como pieza con la gráfica actual.

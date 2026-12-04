@@ -1,0 +1,59 @@
+{
+  "formato": "historia",
+  "fondo": "azul",
+  "patron": "completo",
+  "degradado": true,
+  "capas": [
+    {
+      "tipo": "titulo3d",
+      "lineas": [
+        "Ofertas de:secundaria:claro",
+        "Navidad:principal:verde",
+        "en:secundaria:claro"
+      ],
+      "bandera": true,
+      "x": 0.5,
+      "y": 0.27,
+      "ancho": 0.84
+    },
+    {
+      "tipo": "forma",
+      "forma": "arco",
+      "color": "verde",
+      "x": 0.5,
+      "y": 0.78,
+      "radio": 0.48,
+      "grosor": 0.07,
+      "desde": 180,
+      "hasta": 360
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "../ejemplo/zapatilla-2.png",
+      "x": 0.5,
+      "y": 0.585,
+      "ancho": 0.74,
+      "giro": -8,
+      "contorno": "verde"
+    },
+    {
+      "tipo": "texto",
+      "nombre": "mensaje",
+      "texto": "Lo que pidas hoy, *llega antes de Navidad*",
+      "fuente": "rethink",
+      "peso": 500,
+      "tamano": 0.05,
+      "x": 0.5,
+      "y": 0.745,
+      "ancho": 0.62
+    },
+    {
+      "tipo": "cta",
+      "texto": "Compra ya",
+      "estilo": "resaltado",
+      "x": 0.5,
+      "y": 0.815,
+      "tamano": 0.05
+    }
+  ]
+}

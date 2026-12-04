@@ -1,0 +1,11 @@
+{
+  "formato": "3x4", "fondo": "crema", "patron": "completo", "difuminar_patron": "arriba",
+  "capas": [
+    {"tipo": "forma", "forma": "onda", "color": "verde", "y": 0.68, "amplitud": 0.06, "grosor": 0.5},
+    {"tipo": "texto", "nombre": "antetitulo", "texto": "Tarifa especial desde USA", "fuente": "rethink", "peso": 700, "tamano": 0.038, "color": "azul", "x": 0.5, "y": 0.14, "ancho": 0.85, "espaciado": 0.12, "caso": "mayusculas"},
+    {"tipo": "texto", "nombre": "dato", "texto": "$3,99", "fuente": "noland", "tamano": 0.3, "color": "azul", "x": 0.5, "y": 0.32, "ancho": 0.9},
+    {"tipo": "texto", "nombre": "condicion", "texto": "por libra + IVA, con el código *UPPER399*", "fuente": "rethink", "peso": 500, "tamano": 0.045, "color": "azul", "resaltado": "bloque", "x": 0.5, "y": 0.48, "ancho": 0.82},
+    {"tipo": "ilustracion", "nombre": "caja-manos", "version": "claro", "x": 0.5, "y": 0.75, "ancho": 0.55},
+    {"tipo": "logo", "x": 0.5, "y": 0.94, "alto": 0.03, "color": "azul"}
+  ]
+}

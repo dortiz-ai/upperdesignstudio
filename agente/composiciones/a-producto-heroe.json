@@ -1,0 +1,66 @@
+{
+  "formato": "feed",
+  "fondo": "azul",
+  "patron": "completo",
+  "difuminar_patron": "centro",
+  "capas": [
+    {
+      "tipo": "forma",
+      "forma": "circulo",
+      "color": "verde",
+      "x": 0.78,
+      "y": 0.66,
+      "radio": 0.42
+    },
+    {
+      "tipo": "imagen",
+      "archivo": "../ejemplo/zapatilla-1.png",
+      "x": 0.55,
+      "y": 0.66,
+      "ancho": 0.95,
+      "giro": -12,
+      "contorno": "crema"
+    },
+    {
+      "tipo": "texto",
+      "nombre": "antetitulo",
+      "texto": "Solo esta semana",
+      "fuente": "rethink",
+      "peso": 600,
+      "tamano": 0.04,
+      "color": "verde",
+      "x": 0.42,
+      "y": 0.075,
+      "ancho": 0.76,
+      "alinear": "izquierda",
+      "espaciado": 0.08,
+      "caso": "mayusculas"
+    },
+    {
+      "tipo": "texto",
+      "nombre": "titular",
+      "texto": "Tus zapatillas|*a mitad de precio*",
+      "fuente": "noland",
+      "tamano": 0.11,
+      "x": 0.47,
+      "y": 0.235,
+      "ancho": 0.84,
+      "alinear": "izquierda"
+    },
+    {
+      "tipo": "cta",
+      "texto": "Tráelas ya",
+      "estilo": "boton",
+      "x": 0.25,
+      "y": 0.92,
+      "tamano": 0.042
+    },
+    {
+      "tipo": "logo",
+      "x": 0.86,
+      "y": 0.93,
+      "alto": 0.03,
+      "color": "crema"
+    }
+  ]
+}

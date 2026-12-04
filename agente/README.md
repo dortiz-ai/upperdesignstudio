@@ -15,7 +15,7 @@ Este paquete convierte Upper Studio en un agente: recibe pedidos por chat, pregu
 | `Dockerfile` | Imagen del servidor MCP en modo HTTP para publicarlo en la nube. |
 | `INSTRUCCIONES.md` | Versión de las instrucciones para Claude en Slack o Claude Code (usa el generador por comando). |
 
-El motor está en la raíz del repo: `index.html` (plataforma completa, con tipografías incrustadas), `assets/`, `lib/pagina.js` y `scripts/render.mjs`. El título 3D de campaña se genera con `python3 scripts/titulo3d.py` (requiere `pip install pillow`).
+El motor está en la raíz del repo: `index.html` (plataforma completa, con tipografías incrustadas), `assets/`, `lib/pagina.js` y `scripts/render.mjs`. El título 3D de campaña se genera con `python3 scripts/titulo3d.py` y las composiciones libres con `python3 scripts/componer.py` (ejemplos en `agente/composiciones/`; ambos requieren `pip install pillow`). Logo e ilustraciones en PNG para estas herramientas: `assets/png/`.
 
 ## Buzz: importar el agente
 
