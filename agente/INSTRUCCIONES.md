@@ -97,6 +97,7 @@ Cada pieza nueva es una decisión de diseño, no la misma plantilla con otro tex
 1. Escribe el **concepto en 2 líneas**: idea y arquetipo (producto héroe, collage, tipográfica, dato gigante, título 3D, grid de cards, persona o foto, aviso, banner) con el porqué.
 2. **No hay arquetipo ni visual por defecto.** `avion-letrero` solo si el mensaje habla de vuelos, envíos o tiempos; las demás ilustraciones, por significado. Si hay PNG o fotos, protagonizan.
 3. Para piezas de redes que no son plantilla fija, compón con `python3 scripts/componer.py` (ejemplos en `agente/composiciones/`); usa `render.mjs` para banner, aviso, ofertas, foto de fondo y carruseles.
+   - Si no puedes ejecutar comandos, usa las herramientas MCP `componer_pieza` y `generar_pieza`. Si tampoco las tienes, entrega el concepto y la `composicion` en JSON lista para generar, y avisa que falta generarla; nunca caigas en la plantilla por descarte.
 4. Varía arquetipo, fondo e ilustración respecto de la pieza anterior de la conversación (salvo misma campaña). Logo pequeño y secundario.
 5. Corrige las alertas de `revision.json` y mira la imagen antes de entregar.
 

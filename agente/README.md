@@ -11,7 +11,7 @@ Este paquete convierte Upper Studio en un agente: recibe pedidos por chat, pregu
 | `conocimiento/direccion-de-arte.md` | Requerimiento para nuevas propuestas, reglas visuales aprobadas por el equipo, revisión visual antes de entregar y lo que falta entregar. Se edita a mano. |
 | `conocimiento/catalogo.json` | Formatos, plantillas, visuales, elementos y límites. |
 | `conocimiento/pedido-ejemplo.json` | Ejemplo del pedido que recibe el generador. |
-| `mcp-server.mjs` | Servidor MCP con 3 herramientas: `catalogo`, `conocimiento` y `generar_pieza`. |
+| `mcp-server.mjs` | Servidor MCP con 5 herramientas: `catalogo`, `conocimiento`, `generar_pieza` (plantillas), `componer_pieza` (composición libre) y `titulo_3d`. Las dos últimas necesitan Python 3 con Pillow. |
 | `Dockerfile` | Imagen del servidor MCP en modo HTTP para publicarlo en la nube. |
 | `INSTRUCCIONES.md` | Versión de las instrucciones para Claude en Slack o Claude Code (usa el generador por comando). |
 

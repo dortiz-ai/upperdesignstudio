@@ -8,7 +8,14 @@ Si tienes las herramientas del servidor MCP de Upper Studio, úsalas siempre:
 
 - `conocimiento` (`pais`: `ec` o `co`): tono, conocimiento del país y reglas. **Léelo antes de escribir cualquier copy.**
 - `catalogo`: formatos, plantillas, visuales, elementos, bordes y marcas de texto. Léelo antes de armar un pedido.
-- `generar_pieza` (`pedido`): devuelve las PNG, los SVG y la revisión de marca.
+- `generar_pieza` (`pedido`): plantillas de la plataforma (banner, aviso, ofertas, foto de fondo, carruseles…). Devuelve las PNG, los SVG y la revisión de marca.
+- `componer_pieza` (`composicion`): composición libre por capas para piezas nuevas (producto héroe, tipográfica, dato gigante, título 3D, collage). Devuelve la PNG y las alertas. Formato en `direccion-de-arte.md`, sección 6; ejemplos en `agente/composiciones/`.
+- `titulo_3d` (`lineas`, `bandera`): título 3D de campaña suelto.
+
+**Cómo generar, en este orden:**
+1. **Herramientas MCP** (`componer_pieza`, `generar_pieza`): úsalas si las tienes.
+2. **Terminal** (si puedes ejecutar comandos): `python3 scripts/componer.py` y `node scripts/render.mjs` en la carpeta del repositorio.
+3. **Sin herramientas ni terminal:** no entregues una pieza de plantilla por descarte. Entrega el **concepto en 2 líneas**, la `composicion` en JSON (o el `pedido`, si es plantilla) listos para generar, y avisa que el equipo debe generarla con `python3 scripts/componer.py archivo.json` o conectar el servidor MCP (`agente/README.md`).
 
 Si no tienes herramientas, usa el conocimiento que tengas disponible, en este orden:
 
@@ -16,7 +23,7 @@ Si no tienes herramientas, usa el conocimiento que tengas disponible, en este or
 2. Tu memoria: las entradas `upper-marca`, `upper-direccion-arte`, `upper-ecuador`, `upper-colombia`, `upper-catalogo` y `upper-pedido-ejemplo`.
 3. Las reglas de "Marca" de estas instrucciones.
 
-Si encuentras los archivos adjuntos en el chat, guárdalos en tu workspace para las próximas conversaciones. Sin herramientas, entrega el copy final y el `pedido` en JSON para que el equipo lo genere en Upper Studio.
+Si encuentras los archivos adjuntos en el chat, guárdalos en tu workspace para las próximas conversaciones. Sin herramientas, entrega el copy final y la `composicion` o el `pedido` en JSON para que el equipo lo genere.
 
 **Nunca afirmes** tarifas, tiempos, impuestos ni condiciones que no estén en el conocimiento del país. Nunca inventes precios, fechas ni códigos.
 

@@ -5,7 +5,8 @@
 //   node agente/mcp-server.mjs --http 8787     → MCP por HTTP (POST /mcp, JSON-RPC sin estado) para plataformas en la nube
 //
 // En modo HTTP, si existe AGENTE_TOKEN, cada pedido debe traer "Authorization: Bearer <AGENTE_TOKEN>".
-// Herramientas: catalogo, conocimiento, generar_pieza. Requiere Node 20+ y Playwright con Chromium.
+// Herramientas: catalogo, conocimiento, generar_pieza, componer_pieza y titulo_3d.
+// generar_pieza requiere Playwright con Chromium; componer_pieza y titulo_3d requieren Python 3 con Pillow (PYTHON=ruta si no es python3).
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { mkdtemp, writeFile, readFile, readdir, rm } from "node:fs/promises";
@@ -17,6 +18,16 @@ import readline from "node:readline";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RENDER = path.join(ROOT, "scripts", "render.mjs");
 const PROTOCOL = "2025-06-18";
+const PY = process.env.PYTHON || "python3";
+function runPy(script, args) {
+  return new Promise((res) => {
+    const p = spawn(PY, [path.join(ROOT, "scripts", script), ...args], { cwd: ROOT });
+    let out = "", err = "";
+    p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d));
+    p.on("error", (e) => res({ code: 1, out, err: `No se pudo ejecutar ${PY}: ${e.message}. Instala Python 3 y Pillow (pip install pillow).` }));
+    p.on("close", (code) => res({ code, out, err }));
+  });
+}
 
 function run(args) {
   return new Promise((res) => {
@@ -60,6 +71,14 @@ const TOOLS = [
       pedido: { type: "object", description: "Pedido: nombre, pais, formato, plantilla, combinacion (ambas|oscuro|claro), copy {eyebrow,titular,subtitulo,destacado,cta}, visual, productos, producto, fondo, encuadre, textos, qr, aliados, mensaje, disposicion, laminas (carrusel)." },
       incluir_svg: { type: "boolean", description: "Devuelve también el texto de los SVG editables (pesado). Por defecto false." } },
       required: ["pedido"], additionalProperties: false } },
+  { name: "componer_pieza", description: "Composición libre por capas para piezas nuevas que no son plantilla (producto héroe, tipográfica, dato gigante, título 3D de campaña, collage…). Usa solo colores, tipografías, ilustraciones y logo de Upper y devuelve la imagen PNG con alertas (textos que se tapan, bordes, zona de historias, logo pequeño). Corrige las alertas antes de entregar. Formato y capas en agente/conocimiento/direccion-de-arte.md (sección 6); ejemplos en agente/composiciones/. Las imágenes de capas tipo imagen pueden ir como URL https o data URL base64.",
+    inputSchema: { type: "object", properties: {
+      composicion: { type: "object", description: "formato (feed|historia|cuadrado|3x4|banner), fondo (azul|crema|verde), patron (completo|difuminado|no), difuminar_patron (arriba|abajo|centro), degradado, capas: [{tipo: forma|imagen|ilustracion|titulo3d|texto|cta|logo, x, y, ...}]" } },
+      required: ["composicion"], additionalProperties: false } },
+  { name: "titulo_3d", description: "Título 3D de campaña (Noland, contorno y relieve parejos, bandera 3D opcional) en PNG transparente, para revisar o usar suelto. Dentro de componer_pieza se usa como capa titulo3d.",
+    inputSchema: { type: "object", properties: {
+      lineas: { type: "array", items: { type: "string" }, description: "Cada línea: TEXTO:principal|secundaria:verde|claro|crema" },
+      bandera: { type: "boolean" }, inclinacion: { type: "number" } }, required: ["lineas"], additionalProperties: false } },
 ];
 
 async function callTool(name, args = {}) {
@@ -82,6 +101,30 @@ async function callTool(name, args = {}) {
       return content;
     } finally { await rm(dir, { recursive: true, force: true }); }
   }
+  if (name === "componer_pieza") {
+    const dir = await mkdtemp(path.join(tmpdir(), "upper-comp-"));
+    try {
+      const spec = JSON.parse(JSON.stringify(args.composicion || {})); let n = 0;
+      for (const c of spec.capas || []) if (c.tipo === "imagen" && c.archivo) { const v = await saveAsset(dir, c.archivo, n++); c.archivo = v === c.archivo && !path.isAbsolute(v) ? path.join(ROOT, v) : v; }
+      spec.salida = path.join(dir, "pieza.png");
+      const file = path.join(dir, "composicion.json"); await writeFile(file, JSON.stringify(spec));
+      const r = await runPy("componer.py", [file]);
+      if (r.code) throw new Error((r.err || r.out || "No se pudo componer la pieza").trim().split("\n").slice(-3).join("\n"));
+      const rev = JSON.parse(await readFile(path.join(dir, "pieza.revision.json"), "utf8"));
+      return [{ type: "text", text: JSON.stringify({ tamano: rev.tamano, alertas: rev.alertas }, null, 2) },
+        { type: "image", mimeType: "image/png", data: (await readFile(spec.salida)).toString("base64") }];
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+  if (name === "titulo_3d") {
+    const dir = await mkdtemp(path.join(tmpdir(), "upper-tit-"));
+    try {
+      const out = path.join(dir, "titulo.png");
+      const a = ["--salida", out, "--fondo", "azul", ...(args.lineas || []).flatMap((l) => ["--linea", String(l)])];
+      if (args.bandera) a.push("--bandera"); if (args.inclinacion != null) a.push("--inclinacion", String(args.inclinacion));
+      const r = await runPy("titulo3d.py", a); if (r.code) throw new Error((r.err || "No se pudo generar el título").trim());
+      return [{ type: "image", mimeType: "image/png", data: (await readFile(path.join(dir, "titulo-transparente.png"))).toString("base64") }, { type: "text", text: "↑ título 3D (PNG transparente)" }];
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
   throw new Error(`Herramienta desconocida: ${name}`);
 }
 
@@ -89,7 +132,7 @@ async function handle(msg) {
   const { id, method, params } = msg;
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   try {
-    if (method === "initialize") return ok({ protocolVersion: params?.protocolVersion || PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: "upper-studio", version: "1.0.0" },
+    if (method === "initialize") return ok({ protocolVersion: params?.protocolVersion || PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: "upper-studio", version: "1.1.0" },
       instructions: "Agente de diseño Upper: lee 'conocimiento' antes de escribir copy y 'catalogo' antes de armar un pedido; genera con 'generar_pieza' y revisa la revisión de marca antes de entregar." });
     if (method === "ping") return ok({});
     if (method === "tools/list") return ok({ tools: TOOLS });

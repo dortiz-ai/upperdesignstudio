@@ -3,11 +3,13 @@
 # Ejecutar:                          docker run -p 8787:8787 -e AGENTE_TOKEN=un-token-largo upper-agente
 FROM node:22-bookworm-slim
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pil && rm -rf /var/lib/apt/lists/*
 RUN npm init -y >/dev/null && npm pkg set type=module && npm install playwright@1.63.0 && npx playwright install --with-deps chromium && rm -rf /root/.npm
 COPY index.html ./
 COPY assets ./assets
 COPY lib ./lib
-COPY scripts/render.mjs ./scripts/render.mjs
+COPY scripts/render.mjs scripts/componer.py scripts/titulo3d.py ./scripts/
+COPY fonts ./fonts
 COPY agente ./agente
 ENV PORT=8787
 EXPOSE 8787
