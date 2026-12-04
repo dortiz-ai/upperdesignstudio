@@ -5,3 +5,4 @@ public/
 salidas/
 agente/entradas/
 agente-upper.zip
+__pycache__/
