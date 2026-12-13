@@ -10,7 +10,7 @@ Objetivo: que Claude en Slack pueda generar piezas (plantillas y composiciones l
 
 ## Paso a paso (Render; Railway o Fly.io son equivalentes)
 
-1. En render.com: **New → Web Service → Build and deploy from a Git repository** y elige `dortiz-ai/upperdesignstudio`.
+1. En render.com: **New → Web Service → Build and deploy from a Git repository** y elige el repositorio de Upper Studio (el original o tu copia).
 2. **Runtime:** Docker. **Dockerfile path:** `agente/Dockerfile`. **Docker build context:** la raíz del repositorio (`.`).
 3. **Plan:** mínimo 2 GB de RAM (Chromium no funciona bien con 512 MB).
 4. **Variables de entorno:**

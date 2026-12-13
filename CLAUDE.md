@@ -122,6 +122,10 @@ No hay paso de Requerimiento: el equipo lo eliminó porque no incidía en la eje
   - `mcp-server.mjs`: servidor MCP con las herramientas `catalogo`, `conocimiento`, `generar_pieza`, `componer_pieza` y `titulo_3d` (estas dos llaman a Python con Pillow; `PYTHON` cambia el intérprete), por stdio o con `--http PUERTO`. En HTTP, el token va en `AGENTE_TOKEN`. Un agente sin terminal usa estas herramientas; sin ellas, entrega concepto y JSON, nunca una plantilla por descarte.
   - `Dockerfile`: para publicar el servidor MCP en modo HTTP (incluye Python con Pillow y las tipografías). Guía de publicación y conexión a Claude en Slack: `agente/PUBLICAR.md`. El token también se acepta en la dirección (`/mcp/<token>`) para conectores sin encabezados.
 
+## Exportar y multimarca
+- `docs/EXPORTAR.md`: cómo copiar el proyecto a otra cuenta de GitHub como repositorio independiente (importador, `scripts/exportar-repo.sh` sin historial, espejo o plantilla) y dónde está escrita la marca para adaptarlo.
+- `docs/SISTEMA-MULTIMARCA.md`: plan para separar motor y paquete de marca.
+
 ## Pendientes conocidos
 - ¿Suavizar una regla del brandbook debe requerir aprobación de un rol de marca?
 - Severidades por defecto y el límite de 30 palabras están por validar con el equipo.
