@@ -24,7 +24,7 @@ No hay paso de Requerimiento: el equipo lo eliminó porque no incidía en la eje
 - No sirve para carrusel (al activar carrusel pasa a feed).
 
 ## Comunicado (referencia en `docs/referencias/comunicados/`)
-- Plantilla `comunicado` (Redes sociales, 1080×1350, `L.comunicado`, fuera del kit con `nokit`): patrón completo, "COMUNICADO:" (titular) en Noland verde a la izquierda, saludo (`eyebrow`), cuerpo justificado (`subtitulo`, `comLayout`: línea vacía o `||` = párrafo, Enter o `|` = salto, `*palabra*` = negrita), firma (`destacado`) en verde y línea final (`linea`). Sin logo por defecto.
+- Plantillas `comunicado` (Redes sociales, 1080×1350) y `comunicadostory` (1080×1920, texto fuera de las zonas que tapa la app; `tall` en `L.comunicado`) (`L.comunicado`, fuera del kit con `nokit`): patrón completo, "COMUNICADO:" (titular) en Noland verde a la izquierda, saludo (`eyebrow`), cuerpo justificado (`subtitulo`, `comLayout`: línea vacía o `||` = párrafo, Enter o `|` = salto, `*palabra*` = negrita), firma (`destacado`) en verde y línea final (`linea`). Sin logo por defecto.
 - El cuerpo se edita en un área de texto (Mensaje y "Editar textos aquí"). Límites propios en `LIMITS_BY` (`limOf`): saludo 60, cuerpo 1500 caracteres y 250 palabras, firma 30, total 300 palabras.
 
 ## Carrusel (solo Redes sociales)

@@ -112,6 +112,13 @@
           "descripcion": "Foto a sangre para historias, con zonas seguras."
         },
         {
+          "id": "comunicadostory",
+          "nombre": "Comunicado 9:16",
+          "tamano": "1080x1920",
+          "composicion": "comunicado",
+          "descripcion": "El mismo comunicado para historias, con el texto fuera de las zonas que tapa la app."
+        },
+        {
           "id": "comunicado",
           "nombre": "Comunicado 4:5",
           "tamano": "1080x1350",

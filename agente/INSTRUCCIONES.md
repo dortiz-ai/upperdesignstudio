@@ -70,7 +70,7 @@ Ejemplo:
 | Composición de varios PNG (producto + manos, varias cajas, persona + producto) | `visual: "recortes"` con hasta 4 `productos`, cada uno con `giro`, y `disposicion` `p0`…`p3` (`x`, `y`, `tamano`) para superponerlos |
 | Ilustración en tarjeta redondeada | Ilustración oficial en `hero`: la tarjeta con borde verde sale sola |
 | Aviso importante, feriado o cierre de bodega (etiqueta verde redondeada, tarjeta translúcida) | `social` / `aviso` (9:16): `titular` en la etiqueta y `subtitulo` con el mensaje (`*negrita*` en feriado, ciudad y fechas) |
-| Comunicado oficial (texto largo, cambio operativo, aviso de aduana o normativa) | `social` / `comunicado` (4:5): `titular` "Comunicado:", `eyebrow` saludo ("A nuestros clientes de…"), `subtitulo` cuerpo en párrafos (línea vacía = párrafo nuevo, `*negrita*` en datos clave), `destacado` firma ("Team Upper."). Ejemplo: `agente/composiciones/comunicado-pedido.json` |
+| Comunicado oficial (texto largo, cambio operativo, aviso de aduana o normativa) | `social` / `comunicado` (4:5) o `comunicadostory` (9:16): `titular` "Comunicado:", `eyebrow` saludo ("A nuestros clientes de…"), `subtitulo` cuerpo en párrafos (línea vacía = párrafo nuevo, `*negrita*` en datos clave), `destacado` firma ("Team Upper."). Ejemplo: `agente/composiciones/comunicado-pedido.json` |
 | Foto a sangre con texto encima | `social` / `foto` (4:5) o `fotostory` (9:16) |
 | Productos sueltos, girados o superpuestos | `visual: "recortes"` + `disposicion` (`p0`…`p3`) + silueta |
 | Cards de tienda con precio | `visual: "cards"` (o solo la foto si ya trae precios) |

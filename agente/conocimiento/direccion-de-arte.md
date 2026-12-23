@@ -77,7 +77,7 @@ Referencias en `docs/referencias/avisos/`. Es una plantilla fija: se usa siempre
 - Sin logo y sin CTA, salvo que el aviso lo necesite.
 - El mensaje admite hasta 40 palabras (el resto de piezas, 15).
 
-### Comunicados (plantilla `social` / `comunicado`, 4:5)
+### Comunicados (plantillas `social` / `comunicado` 4:5 y `comunicadostory` 9:16)
 Referencia en `docs/referencias/comunicados/`. Plantilla fija para comunicados oficiales: normativa, aduana, cambios operativos o de servicio.
 - Fondo azul con el patrón, "COMUNICADO:" en Noland verde a la izquierda, saludo, cuerpo justificado en párrafos con los datos clave en negrita, firma "Team Upper." en verde y línea fina al pie.
 - Tono informativo y claro: qué pasó, a quién afecta y qué cambia. Sin CTA ni emojis.
