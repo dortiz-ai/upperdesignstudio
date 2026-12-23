@@ -65,7 +65,7 @@
 - **Colombia:**
   - solo bodega en Miami (Doral);
   - USD 5 por libra, cobrada por fracción, con entrega a la puerta incluida;
-  - sin impuestos hasta USD 200;
+  - desde el 1 de enero de 2027, todos los paquetes pagan IVA del 19 %, sin importar su valor (antes, sin impuestos hasta USD 200); nunca "sin impuestos";
   - Bogotá de 4 a 7 días hábiles después del vuelo y el resto del país de 5 a 10;
   - no hay España ni retiro en agencia.
 

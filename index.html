@@ -1270,12 +1270,12 @@ Frases de marca publicadas: "Tu compra de EE. UU., hasta tu puerta en Colombia."
 - Seguro opcional: USD 1 si la compra vale hasta USD 200; por encima, el 1 % del valor declarado. Cubre daño o pérdida desde que el paquete aparece en la app hasta la entrega.
 - Juntar compras y el almacenaje en bodega mientras no se embarque son gratis.
 - La calculadora muestra flete, impuestos y total en dólares y pesos. Aviso publicado: "Valores estimados; el cobro final aparece en tu app."`},
- {id:'co_impuestos',titulo:'Impuestos',texto:`- Compras de hasta USD 200: no pagan impuestos, solo el flete. Por encima: arancel del 10 % e IVA del 19 %.
-- Celulares y tablets: hasta 22 UVT (≈ USD 333) no pagan impuestos; por encima, solo IVA del 19 %, nunca arancel.
-- Portátiles y computadores: hasta 50 UVT (≈ USD 756) no pagan impuestos; por encima, solo IVA del 19 %, nunca arancel.
-- Relojes inteligentes: como cualquier compra (límite USD 200).
-- El valor que cuenta es lo cobrado en la tarjeta: producto, envío de la tienda e impuestos de EE. UU.
-- Recomendación de Upper: dividir compras grandes en paquetes de máximo USD 180.`},
+ {id:'co_impuestos',rev:2,titulo:'Impuestos',texto:`- **Cambio desde el 1 de enero de 2027 (Ley de Rescate Económico):** se elimina la exención de IVA para las compras de hasta USD 200. Todos los paquetes que ingresen a Colombia desde el exterior pagan IVA del 19 %, sin importar su valor.
+- Hasta el 31 de diciembre de 2026 rige la norma anterior (compras de hasta USD 200 sin impuestos). Recomendación oficial de Upper: embarcar los paquetes pendientes hasta el lunes 28 de diciembre de 2026 para evitar el cargo.
+- Desde 2027 no se puede decir "sin impuestos", "libre de impuestos" ni "sin IVA" en ninguna pieza de Colombia.
+- Por confirmar con el equipo: si el arancel del 10 % para compras de más de USD 200 y los topes de celulares, tablets (22 UVT) y portátiles (50 UVT) siguen igual desde 2027. Hasta que se confirme, no afirmes exenciones ni topes en las piezas.
+- Ya no aplica desde 2027: dividir compras grandes en paquetes de máximo USD 180 para no pagar impuestos.
+- Mensaje de marca aprobado: aun con este cambio, comprar en el exterior sigue siendo una gran opción para ahorrar y conseguir lo que quieres más barato.`},
  {id:'co_tiempos',titulo:'Tiempos de entrega',texto:`- El vuelo cierra dos días antes a las 3:00 p. m. (hora de Colombia); lo que se embarque después va en el vuelo siguiente.
 - Aduana: hasta 3 días hábiles.
 - Bogotá: 4 a 7 días hábiles después del vuelo.
@@ -1346,7 +1346,7 @@ const BUSINESS_RULES=[
  {id:'b_ec_restringidos',kind:'dont',pais:'ec',check:'auto',sev:'warn',text:'Promocionar productos que no se pueden traer a Ecuador: celulares usados, renovados u open box, ropa o calzado usados, electrónicos refurbished, medicinas sin receta o armas.'},
  {id:'b_ec_celular',kind:'do',pais:'ec',check:'ai',sev:'info',text:'Si la pieza habla de celulares: uno por persona al año, nuevo y sellado, con documentos de control previo.'},
  {id:'b_co_tarifa',kind:'do',pais:'co',check:'ai',sev:'warn',text:'Tarifa de Colombia tal como se publica: USD 5 por libra, cobrada por fracción, con entrega a la puerta incluida.'},
- {id:'b_co_impuestos',kind:'dont',pais:'co',check:'auto',sev:'warn',text:'Decir "sin impuestos" sin condición: aplica a compras de hasta USD 200 (celulares y tablets hasta 22 UVT; portátiles hasta 50 UVT).'},
+ {id:'b_co_impuestos',kind:'dont',pais:'co',check:'auto',sev:'block',text:'Decir "sin impuestos", "libre de impuestos" o "sin IVA" en Colombia: desde el 1 de enero de 2027 todos los paquetes pagan IVA del 19 %, sin importar su valor (Ley de Rescate Económico).'},
  {id:'b_co_tiempo',kind:'dont',pais:'co',check:'auto',sev:'warn',text:'Prometer tiempos distintos a los publicados: aduana hasta 3 días hábiles; Bogotá 4 a 7 días hábiles después del vuelo; resto del país 5 a 10.'},
  {id:'b_co_origen',kind:'dont',pais:'co',check:'auto',sev:'warn',text:'Mencionar compras desde España u otros países, o retiro en agencia: en Colombia solo hay bodega en Miami (Doral) y la entrega es a la puerta.'},
  {id:'b_co_restringidos',kind:'dont',pais:'co',check:'auto',sev:'warn',text:'Promocionar productos que no se traen a Colombia o requieren consulta: baterías sueltas, drones, vapes, medicamentos, alimentos, falsificaciones o celulares reacondicionados.'},
@@ -1354,7 +1354,9 @@ const BUSINESS_RULES=[
 ];
 const KB={data:{},updatedAt:0};
 /* Si el equipo ya editó el conocimiento, las secciones nuevas de la base se suman al final (sin pisar lo editado) */
-function kbOf(p){const s=KB.data?.[p];if(!(Array.isArray(s)&&s.length))return KB_DEFAULT[p];const ids=new Set(s.map(x=>x.id));return[...s,...KB_DEFAULT[p].filter(x=>!ids.has(x.id))];}
+function kbOf(p){const s=KB.data?.[p];if(!(Array.isArray(s)&&s.length))return KB_DEFAULT[p];const def=Object.fromEntries(KB_DEFAULT[p].map(x=>[x.id,x]));const ids=new Set(s.map(x=>x.id));
+  /* Si una sección por defecto tiene una revisión más nueva (rev) que la guardada, se usa la nueva: así un cambio de normativa llega aunque el equipo haya editado el conocimiento */
+  return[...s.map(x=>def[x.id]&&(def[x.id].rev||0)>(x.rev||0)?def[x.id]:x),...KB_DEFAULT[p].filter(x=>!ids.has(x.id))];}
 function kbIsEdited(p){return Array.isArray(KB.data?.[p]);}
 function applyKb(d){KB.data=d&&typeof d==='object'?{ec:d.ec,co:d.co}:{};KB.updatedAt=d?.updatedAt||0;try{if(!$('#kb').hidden)drawKb();}catch{}}
 const paisActual=()=>PAISES[S.req.pais]?S.req.pais:'ec';
@@ -1403,7 +1405,7 @@ function evaluate(R,tpl){
     b_ec_tarifa:()=>{const t=copyText();return/(libra|\blb\b)/i.test(t)&&/(\$|usd)\s*\d|\d\s*(usd|d[oó]lares)/i.test(t)&&!/iva/i.test(t)?fail('La tarifa por libra va con "+ IVA" (ej. "USD 5 + IVA por libra").'):ok();},
     b_ec_domicilio:()=>{const t=copyText();return/domicilio|a tu puerta|a tu casa/i.test(t)&&/gratis|sin costo|free|\b0\s*usd/i.test(t)?fail('La entrega a domicilio no es gratis en Ecuador (USD 3,50 + IVA). Gratis es el retiro en agencia.'):ok();},
     b_ec_4x4:()=>{const t=copyText();return/sin impuestos|libre de impuestos|cero impuestos/i.test(t)&&!/4x4|8[.,]5|400/i.test(t)?fail('Si dice "sin impuestos", precisa el 4x4 (hasta 8.5 lb y USD 400) en el legal.'):ok();},
-    b_co_impuestos:()=>{const t=copyText();return/sin impuestos|libre de impuestos|cero impuestos/i.test(t)&&!/200/.test(t)?fail('"Sin impuestos" aplica a compras de hasta USD 200: agrégalo en el subtítulo o el legal.'):ok();},
+    b_co_impuestos:()=>{const t=copyText();const m=t.match(/sin impuestos|libre de impuestos|cero impuestos|sin iva|libre de iva|exent[oa]s? de (iva|impuestos)/i);return m&&!/elimina|ya no|hasta el (lunes )?28 de diciembre|31 de diciembre de 2026/i.test(t)?fail(`Aparece "${m[0]}": desde el 1 de enero de 2027 todos los paquetes a Colombia pagan IVA del 19 %.`):ok();},
     b_co_origen:()=>{const m=copyText().match(/espa[ñn]a|madrid|europa|agencias?/i);return m?fail(`Aparece "${m[0]}": en Colombia solo hay bodega en Miami y la entrega es a la puerta.`):ok();},
     b_ec_restringidos:()=>{const m=copyText().match(/\b(usad[oa]s?|renovad[oa]s?|open box|refurbished|reacondicionad[oa]s?|medicinas?|medicamentos?|armas?)\b/i);return m?fail(`Aparece "${m[0]}": no se puede traer a Ecuador.`):ok();},
     b_co_restringidos:()=>{const m=copyText().match(/\b(bater[ií]as?|drones?|vapes?|vapeadores?|medicamentos?|alimentos?|r[ée]plicas?|falsificad\w*|reacondicionad[oa]s?)\b/i);return m?fail(`Aparece "${m[0]}": no se trae a Colombia o requiere consulta.`):ok();},

@@ -190,7 +190,7 @@ Cuando sí pidan nuevas propuestas:
   - **Colombia:**
     - solo bodega en Miami (Doral);
     - USD 5 por libra con entrega a la puerta incluida;
-    - impuestos desde USD 200;
+    - desde el 1 de enero de 2027, IVA del 19 % en todos los paquetes, sin importar su valor; nunca "sin impuestos";
     - solo los tiempos publicados.
 
 ## Formato del pedido (`generar_pieza`)
