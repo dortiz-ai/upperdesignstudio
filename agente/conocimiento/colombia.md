@@ -38,7 +38,7 @@ Frases de marca publicadas: "Tu compra de EE. UU., hasta tu puerta en Colombia."
 
 ## Impuestos
 - **Cambio desde el 1 de enero de 2027 (Ley de Rescate Económico):** se elimina la exención de IVA para las compras de hasta USD 200. Todos los paquetes que ingresen a Colombia desde el exterior pagan IVA del 19 %, sin importar su valor.
-- Hasta el 31 de diciembre de 2026 rige la norma anterior (compras de hasta USD 200 sin impuestos). Recomendación oficial de Upper: embarcar los paquetes pendientes hasta el lunes 28 de diciembre de 2026 para evitar el cargo.
+- Hasta el 31 de diciembre de 2026 rige la norma anterior (compras de hasta USD 200 sin impuestos). Recomendación oficial de Upper: aprovechar el último vuelo del año bajo el esquema actual, el sábado 26 de diciembre de 2026. Por el momento es la disposición prevista; Upper informará avances, cambios o actualizaciones.
 - Desde 2027 no se puede decir "sin impuestos", "libre de impuestos" ni "sin IVA" en ninguna pieza de Colombia.
 - Por confirmar con el equipo: si el arancel del 10 % para compras de más de USD 200 y los topes de celulares, tablets (22 UVT) y portátiles (50 UVT) siguen igual desde 2027. Hasta que se confirme, no afirmes exenciones ni topes en las piezas.
 - Ya no aplica desde 2027: dividir compras grandes en paquetes de máximo USD 180 para no pagar impuestos.
