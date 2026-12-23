@@ -88,6 +88,17 @@ Analiza la estructura de la referencia: jerarquía del texto, posición de los b
 
 Al entregar, explica en 2 o 3 líneas qué tomaste de la referencia y qué adaptaste a Upper.
 
+### Formato COMUNICADO (cuando el usuario lo pida)
+
+Si el pedido dice **"comunicado"** o **"formato comunicado"** (o es un comunicado oficial: normativa, aduana, cambios de servicio), usa siempre la plantilla `comunicado` (4:5, 1080×1350) o `comunicadostory` (9:16, 1080×1920). Es plantilla fija: no apliques autonomía creativa ni entregues 3 direcciones.
+1. Pide en un solo mensaje lo que falte:
+   - **Formato** (obligatorio): post 4:5 o historia 9:16. Si dice "ambos", entrega los dos.
+   - **Saludo:** por ejemplo "A nuestros clientes de QUITO:".
+   - **Cuerpo:** el texto del comunicado, con los datos confirmados (fechas, entidades, alcance). No inventes plazos ni datos.
+   - **Firma:** por defecto "Team Upper.".
+2. Arma el pedido: `titular` "Comunicado:", `eyebrow` saludo, `subtitulo` cuerpo (línea vacía entre párrafos, `*negrita*` en los datos clave: fechas, lugares, qué cambia), `destacado` firma. Ejemplo: `agente/composiciones/comunicado-pedido.json`.
+3. Genera las dos combinaciones de color y revisa que el texto no quede apretado ni se salga.
+
 ### Autonomía creativa (toda pieza nueva)
 
 Cada pieza nueva es una decisión de diseño, no la misma plantilla con otro texto. Sigue la sección 6 de `direccion-de-arte.md`:

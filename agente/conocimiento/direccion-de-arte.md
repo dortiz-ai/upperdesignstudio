@@ -80,6 +80,7 @@ Referencias en `docs/referencias/avisos/`. Es una plantilla fija: se usa siempre
 ### Comunicados (plantillas `social` / `comunicado` 4:5 y `comunicadostory` 9:16)
 Referencia en `docs/referencias/comunicados/`. Plantilla fija para comunicados oficiales: normativa, aduana, cambios operativos o de servicio.
 - Fondo azul con el patrón, "COMUNICADO:" en Noland verde a la izquierda, saludo, cuerpo justificado en párrafos con los datos clave en negrita, firma "Team Upper." en verde y línea fina al pie.
+- **Se activa cuando el usuario pide "comunicado" o "formato comunicado"**: plantilla fija, sin autonomía creativa ni 3 direcciones. Pide formato (4:5 o 9:16), saludo, cuerpo y firma (por defecto "Team Upper.").
 - Tono informativo y claro: qué pasó, a quién afecta y qué cambia. Sin CTA ni emojis.
 - Solo datos confirmados por el equipo (fechas, entidades, alcance). No inventes plazos.
 - El cuerpo admite hasta 250 palabras.
