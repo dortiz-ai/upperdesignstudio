@@ -23,6 +23,10 @@ No hay paso de Requerimiento: el equipo lo eliminó porque no incidía en la eje
 - **Etiqueta y tarjeta redondeadas: excepción aprobada por el equipo solo para este formato.** En el aviso el subtítulo admite 200 caracteres y 40 palabras, y el total 45 palabras.
 - No sirve para carrusel (al activar carrusel pasa a feed).
 
+## Comunicado (referencia en `docs/referencias/comunicados/`)
+- Plantilla `comunicado` (Redes sociales, 1080×1350, `L.comunicado`, fuera del kit con `nokit`): patrón completo, "COMUNICADO:" (titular) en Noland verde a la izquierda, saludo (`eyebrow`), cuerpo justificado (`subtitulo`, `comLayout`: línea vacía o `||` = párrafo, Enter o `|` = salto, `*palabra*` = negrita), firma (`destacado`) en verde y línea final (`linea`). Sin logo por defecto.
+- El cuerpo se edita en un área de texto (Mensaje y "Editar textos aquí"). Límites propios en `LIMITS_BY` (`limOf`): saludo 60, cuerpo 1500 caracteres y 250 palabras, firma 30, total 300 palabras.
+
 ## Carrusel (solo Redes sociales)
 - En Formato, "Tipo: Post | Carrusel" y número de láminas (2 a 10, `CAR_MIN`/`CAR_MAX`). Todas comparten formato, plantilla (no historias) y combinación de color.
 - Estado en `S.car` (`on`, `n`, `idx`, `slides`). La lámina activa vive en `S.copy` y `S.extras` (visual, productos, foto), así render y reglas no cambian; `selectSlide`, `withSlide(i, fn)` y `slideTpl(i)` (con `__slide`, que entienden `reviewOf` y `pieceName`) manejan las demás.

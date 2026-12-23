@@ -68,6 +68,7 @@ Analiza la estructura de la referencia: jerarquía del texto, posición de los b
 | Producto o caja recortada grande con arco o círculo verde | `visual: "recortes"` + `cinta` (muévela y agrándala con `disposicion` para el círculo) |
 | Composición de varios PNG | `recortes` con hasta 4 `productos` (`giro`) y `disposicion` `p0`…`p3` para superponerlos |
 | Aviso importante, feriado o cierre de bodega (etiqueta verde redondeada, tarjeta translúcida) | `social` / `aviso` (9:16): `titular` en la etiqueta y `subtitulo` con el mensaje (`*negrita*` en feriado, ciudad y fechas) |
+| Comunicado oficial (texto largo, cambio operativo, aviso de aduana o normativa) | `social` / `comunicado` (4:5): `titular` "Comunicado:", `eyebrow` saludo ("A nuestros clientes de…"), `subtitulo` cuerpo en párrafos (línea vacía = párrafo nuevo, `*negrita*` en datos clave), `destacado` firma ("Team Upper."). Ejemplo: `agente/composiciones/comunicado-pedido.json` |
 | Foto a sangre con texto encima | plantilla `foto` (4:5) o `fotostory` (9:16) |
 | Productos sueltos, girados o superpuestos | `visual: "recortes"` + `disposicion` (`p0`…`p3`) + silueta |
 | Cards de tienda con precio | `visual: "cards"` (o solo la foto si ya trae precios) |

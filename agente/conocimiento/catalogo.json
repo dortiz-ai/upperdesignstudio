@@ -112,6 +112,13 @@
           "descripcion": "Foto a sangre para historias, con zonas seguras."
         },
         {
+          "id": "comunicado",
+          "nombre": "Comunicado 4:5",
+          "tamano": "1080x1350",
+          "composicion": "comunicado",
+          "descripcion": "Comunicados oficiales: título \"COMUNICADO:\", saludo, texto justificado en párrafos con palabras en negrita, firma y línea final sobre el patrón."
+        },
+        {
           "id": "aviso",
           "nombre": "Aviso importante 9:16",
           "tamano": "1080x1920",
@@ -192,6 +199,18 @@
     "none": "Solo cinta Upper"
   },
   "elementos_por_composicion": {
+    "comunicado": [
+      "patron",
+      "titular",
+      "eyebrow",
+      "subtitulo",
+      "destacado",
+      "linea",
+      "cta",
+      "x0",
+      "x1",
+      "x2"
+    ],
     "aviso": [
       "patron",
       "tarjeta",

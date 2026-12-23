@@ -1,0 +1,13 @@
+{
+ "nombre": "comunicado-quito",
+ "pais": "ec",
+ "formato": "social",
+ "plantilla": "comunicado",
+ "combinacion": "ambas",
+ "copy": {
+  "titular": "Comunicado:",
+  "eyebrow": "A nuestros clientes de QUITO:",
+  "subtitulo": "El pasado 14 de octubre de 2025, la SENAE dispuso que en los despachos del depósito temporal de courier todas las cargas ingresadas deberán pasar por un *escaneo de Rayos X* antes de la entrega de los paquetes a los operadores.\n\nComo resultado, los *tiempos de entrega* se verán afectados durante los próximos días. Esta medida, de carácter obligatorio, aplica únicamente para los *paquetes que ingresen por la Aduana de Quito.*\n\nEn Upper nos mantenemos comprometidos a mantenerte informado sobre todas las novedades que inciden sobre tu proceso de importación.",
+  "destacado": "Team Upper."
+ }
+}
