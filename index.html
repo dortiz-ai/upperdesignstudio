@@ -1077,7 +1077,7 @@ L.aviso=(ctx,W,H,d,sc,R,o)=>{
    firma en verde y línea final. Sin logo por defecto. */
 function comParas(t){return String(t||'').replace(/\r/g,'').replace(/\|\|/g,'\n\n').replace(/\|/g,'\n').split(/\n\s*\n/).map(p=>p.split('\n').map(l=>l.trim()).filter(Boolean)).filter(p=>p.length);}
 function comLayout(ctx,paras,w,size,eyebrow){const F=b=>ft(b?800:400,size);const out=[];
-  const pushPara=(lines,just)=>{for(const src of lines){const words=[];let hi=false;for(const part of src.split('*')){for(const x of part.split(/\s+/).filter(Boolean))words.push({w:x,hi});hi=!hi;}
+  const pushPara=(lines,just)=>{for(const src of lines){const words=[];let hi=false,it=false;for(const part of src.split('*')){for(let x of part.split(/\s+/).filter(Boolean)){/* _palabras_ = cursiva */const o=x.startsWith('_');if(o){it=true;x=x.slice(1);}const c=x.endsWith('_');if(c)x=x.slice(0,-1);if(x)words.push({w:x,hi,it});if(c)it=false;}hi=!hi;}
     let cur=[],cw=0;ctx.font=F(false);const sp=ctx.measureText(' ').width;
     for(const wd of words){ctx.font=F(wd.hi);const ww=ctx.measureText(wd.w).width;const add=cur.length?cw+sp+ww:ww;
       if(cur.length&&add>w){out.push({t:cur,w:cw,just});cur=[{...wd,ww}];cw=ww;}else{cur.push({...wd,ww});cw=add;}}
@@ -1098,12 +1098,12 @@ L.comunicado=(ctx,W,H,d,sc,R,o)=>{
     ctx.fillStyle=acc;ctx.textAlign='left';ctx.textBaseline='middle';const lh=fs*1.02,y1=.2*H-(tl.length-1)*lh;
     tl.forEach((l,i)=>{const y=y1+i*lh;if(l.it){ctx.save();ctx.translate(x0,y);ctx.transform(1,0,-.21,1,0,0);ctx.fillText(l.t,0,0);ctx.restore();}else ctx.fillText(l.t,x0,y);});
     R.pairs.push({fg:acc,bg:sc.bg,large:true,label:'Titular'});elEnd(ctx,R,'titular');}
-  const top=(tall?.235:.25)*H,bot=(tall?(d.destacado?.775:.82):(d.destacado?.76:.84))*H-(d.cta?.09*H:0);let endY=top;const paras=comParas(d.subtitulo),eb=d.eyebrow?d.eyebrow.replace(/[*^~|]/g,''):'';
+  const top=(tall?.235:.25)*H,bot=(tall?(d.destacado?.775:.82):(d.destacado?.76:.84))*H-(d.cta?.09*H:0);let endY=top;const paras=comParas(d.subtitulo),eb=d.eyebrow?d.eyebrow.replace(/[\^~|]/g,''):'';/* el saludo admite *negrita* y _cursiva_ */
   if(paras.length||eb){let size=(tall?.037:.0315)*W,lines,lh;
     for(;size>.016*W;size*=.96){lines=comLayout(ctx,paras,tw,size,eb);lh=size*1.36;const h=lines.reduce((a,l)=>a+(l.gap?lh*.85:lh),0);if(h<=bot-top)break;}
     let y=top+lh/2;ctx.textBaseline='middle';ctx.textAlign='left';
     const draw=(ln)=>{ctx.font=ft(400,size);const sp=ctx.measureText(' ').width;const n=ln.t.length;let extra=ln.just&&n>1?(tw-ln.w)/(n-1):0;if(extra>size*.55)extra=0;/* sin huecos grandes: esa línea queda alineada a la izquierda */let x=x0;
-      for(const wd of ln.t){ctx.font=ft(wd.hi?800:400,size);ctx.fillStyle=fg;ctx.fillText(wd.w,x,y);x+=wd.ww+sp+extra;}};
+      for(const wd of ln.t){ctx.font=ft(wd.hi?800:400,size);ctx.fillStyle=fg;if(wd.it){/* cursiva sintética: Rethink Sans no trae cursiva */ctx.save();ctx.translate(x,y);ctx.transform(1,0,-.2,1,0,0);ctx.fillText(wd.w,0,0);ctx.restore();}else ctx.fillText(wd.w,x,y);x+=wd.ww+sp+extra;}};
     let first=true,inEb=!!eb;
     for(const ln of lines){if(ln.gap){if(inEb){elEnd(ctx,R,'eyebrow');inEb=false;elBegin(ctx,'subtitulo');}y+=lh*.85;continue;}
       if(first){elBegin(ctx,eb?'eyebrow':'subtitulo');first=false;}draw(ln);y+=lh;}
