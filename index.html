@@ -1091,8 +1091,13 @@ L.comunicado=(ctx,W,H,d,sc,R,o)=>{
   ctx.fillStyle=sc.bg;ctx.fillRect(0,0,W,H);bgGrad(ctx,W,H,dark);
   elBegin(ctx,'patron');const pim=AVISO_IMG.patron;if(pim){ctx.save();ctx.globalAlpha=dark?.55:.3;coverMedia(ctx,tinted(pim,dark?'#4A5F80':'#8FAE8A'),W,H);ctx.restore();}elEnd(ctx,R,'patron');
   const x0=.128*W,tw=.744*W;
-  if(d.titular){elBegin(ctx,'titular');const t=d.titular.replace(/[*^~|]/g,'').toLocaleUpperCase('es');let fs=.076*W;ctx.font=fd(fs);while(fs>20&&ctx.measureText(t).width>tw){fs*=.95;ctx.font=fd(fs);}
-    ctx.fillStyle=acc;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,x0,(tall?.2:.2)*H);R.pairs.push({fg:acc,bg:sc.bg,large:true,label:'Titular'});elEnd(ctx,R,'titular');}
+  if(d.titular){elBegin(ctx,'titular');
+    /* "|" = otra línea (las anteriores suben); _texto_ = cursiva (inclinación sintética: Noland no tiene cursiva) */
+    const tl=d.titular.split('|').map(x=>x.trim()).filter(Boolean).map(x=>{const it=/^_.*_$/.test(x);return{it,t:x.replace(/[*^~_]/g,'').toLocaleUpperCase('es')};});
+    let fs=.076*W;ctx.font=fd(fs);while(fs>20&&tl.some(l=>ctx.measureText(l.t).width*(l.it?1.04:1)>tw)){fs*=.95;ctx.font=fd(fs);}
+    ctx.fillStyle=acc;ctx.textAlign='left';ctx.textBaseline='middle';const lh=fs*1.02,y1=.2*H-(tl.length-1)*lh;
+    tl.forEach((l,i)=>{const y=y1+i*lh;if(l.it){ctx.save();ctx.translate(x0,y);ctx.transform(1,0,-.21,1,0,0);ctx.fillText(l.t,0,0);ctx.restore();}else ctx.fillText(l.t,x0,y);});
+    R.pairs.push({fg:acc,bg:sc.bg,large:true,label:'Titular'});elEnd(ctx,R,'titular');}
   const top=(tall?.235:.25)*H,bot=(tall?(d.destacado?.775:.82):(d.destacado?.76:.84))*H-(d.cta?.09*H:0);let endY=top;const paras=comParas(d.subtitulo),eb=d.eyebrow?d.eyebrow.replace(/[*^~|]/g,''):'';
   if(paras.length||eb){let size=(tall?.037:.0315)*W,lines,lh;
     for(;size>.016*W;size*=.96){lines=comLayout(ctx,paras,tw,size,eb);lh=size*1.36;const h=lines.reduce((a,l)=>a+(l.gap?lh*.85:lh),0);if(h<=bot-top)break;}
@@ -2458,6 +2463,8 @@ class SvgCtx{
     const lk=[n2(p[1]),f.family,n2(size*s),f.weight||wt,ls,this.st.globalAlpha].join('|');const sp=m.measureText(' ').width*s;const pt=this.pending;
     if(pt&&pt.key===lk&&Math.abs(p[0]-(pt.end+sp))<size*s*.35){pt.parts.push({t:' '+t,fill});pt.end=p[0]+w*s;return;}
     this.flush();
+    const M=this.st.m;if(Math.abs(M[1])>1e-6||Math.abs(M[2])>1e-6){/* texto inclinado o girado (cursiva sintética): matriz propia, editable */
+      this.out.push(`<text x="${n2(x0)}" y="${n2(y+dy)}" transform="matrix(${M.map(n2).join(' ')})" font-family="${xmlEsc(f.family)}" font-size="${n2(size)}" font-weight="${f.weight||wt}"${ls?` letter-spacing="${n2(ls)}"`:''}${this.op()} fill="${fill}" xml:space="preserve">${xmlEsc(t)}</text>`);return;}
     this.pending={key:lk,end:p[0]+w*s,parts:[{t,fill}],head:`<text x="${n2(p[0])}" y="${n2(p[1])}" font-family="${xmlEsc(f.family)}" font-size="${n2(size*s)}" font-weight="${f.weight||wt}"${ls?` letter-spacing="${n2(ls*s)}"`:''}${this.op()} xml:space="preserve"`};}
   flush(){const pt=this.pending;if(!pt)return;this.pending=null;const base=pt.parts[0].fill;
     const body=pt.parts.every(x=>x.fill===base)?xmlEsc(pt.parts.map(x=>x.t).join('')):pt.parts.map(x=>x.fill===base?xmlEsc(x.t):`<tspan fill="${x.fill}">${xmlEsc(x.t)}</tspan>`).join('');
