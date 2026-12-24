@@ -1093,20 +1093,20 @@ L.comunicado=(ctx,W,H,d,sc,R,o)=>{
   const x0=.128*W,tw=.744*W;
   if(d.titular){elBegin(ctx,'titular');const t=d.titular.replace(/[*^~|]/g,'').toLocaleUpperCase('es');let fs=.076*W;ctx.font=fd(fs);while(fs>20&&ctx.measureText(t).width>tw){fs*=.95;ctx.font=fd(fs);}
     ctx.fillStyle=acc;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,x0,(tall?.2:.2)*H);R.pairs.push({fg:acc,bg:sc.bg,large:true,label:'Titular'});elEnd(ctx,R,'titular');}
-  const top=(tall?.235:.25)*H,bot=(tall?(d.destacado?.775:.82):(d.destacado?.76:.84))*H;const paras=comParas(d.subtitulo),eb=d.eyebrow?d.eyebrow.replace(/[*^~|]/g,''):'';
+  const top=(tall?.235:.25)*H,bot=(tall?(d.destacado?.775:.82):(d.destacado?.76:.84))*H-(d.cta?.09*H:0);let endY=top;const paras=comParas(d.subtitulo),eb=d.eyebrow?d.eyebrow.replace(/[*^~|]/g,''):'';
   if(paras.length||eb){let size=(tall?.037:.0315)*W,lines,lh;
     for(;size>.016*W;size*=.96){lines=comLayout(ctx,paras,tw,size,eb);lh=size*1.36;const h=lines.reduce((a,l)=>a+(l.gap?lh*.85:lh),0);if(h<=bot-top)break;}
     let y=top+lh/2;ctx.textBaseline='middle';ctx.textAlign='left';
-    const draw=(ln)=>{ctx.font=ft(400,size);const sp=ctx.measureText(' ').width;const n=ln.t.length;const extra=ln.just&&n>1?(tw-ln.w)/(n-1):0;let x=x0;
+    const draw=(ln)=>{ctx.font=ft(400,size);const sp=ctx.measureText(' ').width;const n=ln.t.length;let extra=ln.just&&n>1?(tw-ln.w)/(n-1):0;if(extra>size*.55)extra=0;/* sin huecos grandes: esa línea queda alineada a la izquierda */let x=x0;
       for(const wd of ln.t){ctx.font=ft(wd.hi?800:400,size);ctx.fillStyle=fg;ctx.fillText(wd.w,x,y);x+=wd.ww+sp+extra;}};
     let first=true,inEb=!!eb;
     for(const ln of lines){if(ln.gap){if(inEb){elEnd(ctx,R,'eyebrow');inEb=false;elBegin(ctx,'subtitulo');}y+=lh*.85;continue;}
       if(first){elBegin(ctx,eb?'eyebrow':'subtitulo');first=false;}draw(ln);y+=lh;}
     if(!first)elEnd(ctx,R,inEb?'eyebrow':'subtitulo');
     R.pairs.push({fg,bg:sc.bg,large:false,label:'Cuerpo'});
-    if(d.destacado){elBegin(ctx,'destacado');ctx.font=ft(800,size*1.02);ctx.fillStyle=acc;ctx.fillText(d.destacado.replace(/[*^~|]/g,''),x0,Math.min(bot+lh*1.1,y+lh*.85));elEnd(ctx,R,'destacado');}}
+    endY=y;if(d.destacado){elBegin(ctx,'destacado');const dy=Math.min(bot+lh*1.1,y+lh*.85);ctx.font=ft(800,size*1.02);ctx.fillStyle=acc;ctx.fillText(d.destacado.replace(/[*^~|]/g,''),x0,dy);elEnd(ctx,R,'destacado');endY=dy+lh*.5;}}
   elBegin(ctx,'linea');ctx.save();ctx.globalAlpha=.75;ctx.fillStyle=dark?C.green:C.navy;ctx.fillRect(.135*W,(tall?.855:.914)*H,.73*W,Math.max(1.5,.0016*W));ctx.restore();elEnd(ctx,R,'linea');
-  if(d.cta){ctaText(ctx,R,d.cta,x0,(tall?.78:.84)*H,.055*W,C.navy,sc.bg,{maxW:tw});}
+  if(d.cta){/* el CTA sigue al texto, sin pasar la línea final */const ch=(tall?.07:.06)*W;ctaText(ctx,R,d.cta,x0,Math.min((tall?.8:.86)*H-ch,endY+.035*H),ch,C.navy,sc.bg,{maxW:tw});}
 };
 const curFormatFor=R=>FORMATS[R.fmt];
 const minLogo=R=>curFormatFor(R).print?64:40;
@@ -1270,8 +1270,8 @@ Frases de marca publicadas: "Tu compra de EE. UU., hasta tu puerta en Colombia."
 - Seguro opcional: USD 1 si la compra vale hasta USD 200; por encima, el 1 % del valor declarado. Cubre daño o pérdida desde que el paquete aparece en la app hasta la entrega.
 - Juntar compras y el almacenaje en bodega mientras no se embarque son gratis.
 - La calculadora muestra flete, impuestos y total en dólares y pesos. Aviso publicado: "Valores estimados; el cobro final aparece en tu app."`},
- {id:'co_impuestos',rev:3,titulo:'Impuestos',texto:`- **Cambio desde el 1 de enero de 2027 (Ley de Rescate Económico):** se elimina la exención de IVA para las compras de hasta USD 200. Todos los paquetes que ingresen a Colombia desde el exterior pagan IVA del 19 %, sin importar su valor.
-- Hasta el 31 de diciembre de 2026 rige la norma anterior (compras de hasta USD 200 sin impuestos). Recomendación oficial de Upper: aprovechar el último vuelo del año bajo el esquema actual, el sábado 26 de diciembre de 2026. Por el momento es la disposición prevista; Upper informará avances, cambios o actualizaciones.
+ {id:'co_impuestos',rev:4,titulo:'Impuestos',texto:`- **Cambio desde el 1 de enero de 2027 (Ley de Rescate Económico):** se elimina la exención de IVA para las compras de hasta USD 200. Todos los paquetes que ingresen a Colombia desde el exterior pagan IVA del 19 %, sin importar su valor.
+- Hasta el 31 de diciembre de 2026 rige la norma anterior (compras de hasta USD 200 sin impuestos). Recomendación oficial de Upper: el último vuelo del año estaba previsto para el 26 de diciembre de 2026, pero por cambios en la programación de la aerolínea se realizará el 29 de diciembre de 2026. Upper hace lo posible para que esas compras ingresen bajo las condiciones tributarias actuales, pero no puede garantizarlo: no lo prometas. Por ahora Upper no cobra el nuevo IVA de forma anticipada; si aplica, lo comunicará.
 - Desde 2027 no se puede decir "sin impuestos", "libre de impuestos" ni "sin IVA" en ninguna pieza de Colombia.
 - Por confirmar con el equipo: si el arancel del 10 % para compras de más de USD 200 y los topes de celulares, tablets (22 UVT) y portátiles (50 UVT) siguen igual desde 2027. Hasta que se confirme, no afirmes exenciones ni topes en las piezas.
 - Ya no aplica desde 2027: dividir compras grandes en paquetes de máximo USD 180 para no pagar impuestos.
@@ -1405,7 +1405,7 @@ function evaluate(R,tpl){
     b_ec_tarifa:()=>{const t=copyText();return/(libra|\blb\b)/i.test(t)&&/(\$|usd)\s*\d|\d\s*(usd|d[oó]lares)/i.test(t)&&!/iva/i.test(t)?fail('La tarifa por libra va con "+ IVA" (ej. "USD 5 + IVA por libra").'):ok();},
     b_ec_domicilio:()=>{const t=copyText();return/domicilio|a tu puerta|a tu casa/i.test(t)&&/gratis|sin costo|free|\b0\s*usd/i.test(t)?fail('La entrega a domicilio no es gratis en Ecuador (USD 3,50 + IVA). Gratis es el retiro en agencia.'):ok();},
     b_ec_4x4:()=>{const t=copyText();return/sin impuestos|libre de impuestos|cero impuestos/i.test(t)&&!/4x4|8[.,]5|400/i.test(t)?fail('Si dice "sin impuestos", precisa el 4x4 (hasta 8.5 lb y USD 400) en el legal.'):ok();},
-    b_co_impuestos:()=>{const t=copyText();const m=t.match(/sin impuestos|libre de impuestos|cero impuestos|sin iva|libre de iva|exent[oa]s? de (iva|impuestos)/i);return m&&!/elimina|ya no|pasar[áa]n? a pagar|2[68] de diciembre|31 de diciembre de 2026|a partir del 1 de enero de 2027/i.test(t)?fail(`Aparece "${m[0]}": desde el 1 de enero de 2027 todos los paquetes a Colombia pagan IVA del 19 %.`):ok();},
+    b_co_impuestos:()=>{const t=copyText();const m=t.match(/sin impuestos|libre de impuestos|cero impuestos|sin iva|libre de iva|exent[oa]s? de (iva|impuestos)/i);return m&&!/elimina|ya no|pasar[áa]n? a pagar|2[689] de diciembre|31 de diciembre de 2026|a partir del 1 de enero de 2027/i.test(t)?fail(`Aparece "${m[0]}": desde el 1 de enero de 2027 todos los paquetes a Colombia pagan IVA del 19 %.`):ok();},
     b_co_origen:()=>{const m=copyText().match(/espa[ñn]a|madrid|europa|agencias?/i);return m?fail(`Aparece "${m[0]}": en Colombia solo hay bodega en Miami y la entrega es a la puerta.`):ok();},
     b_ec_restringidos:()=>{const m=copyText().match(/\b(usad[oa]s?|renovad[oa]s?|open box|refurbished|reacondicionad[oa]s?|medicinas?|medicamentos?|armas?)\b/i);return m?fail(`Aparece "${m[0]}": no se puede traer a Ecuador.`):ok();},
     b_co_restringidos:()=>{const m=copyText().match(/\b(bater[ií]as?|drones?|vapes?|vapeadores?|medicamentos?|alimentos?|r[ée]plicas?|falsificad\w*|reacondicionad[oa]s?)\b/i);return m?fail(`Aparece "${m[0]}": no se trae a Colombia o requiere consulta.`):ok();},
